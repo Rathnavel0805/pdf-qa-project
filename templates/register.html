@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - AI Tutor</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; background: #0e1117; color: #f0f6fc; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+    .auth-box { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 32px; width: 340px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    h2 { margin: 0 0 8px; color: #58a6ff; }
+    p.sub { font-size: 13px; color: #8b949e; margin-bottom: 20px; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; margin-bottom: 6px; color: #c9d1d9; }
+    input { width: 100%; box-sizing: border-box; padding: 10px 12px; background: #0e1117; border: 1px solid #30363d; border-radius: 6px; color: #fff; font-size: 14px; }
+    input:focus { outline: none; border-color: #58a6ff; }
+    button { width: 100%; padding: 10px; background: #238636; border: 0; border-radius: 6px; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    button:hover { background: #2ea043; }
+    .error-msg { background: rgba(248,81,73,0.1); border: 1px solid #f85149; color: #f85149; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 16px; }
+    .switch-link { text-align: center; margin-top: 16px; font-size: 13px; color: #8b949e; }
+    .switch-link a { color: #58a6ff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="auth-box">
+    <h2>Student Registration</h2>
+    <p class="sub">Create your account to store study material in Azure Cloud</p>
+
+    {% if error %}
+      <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/register">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" required autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label>Email (Student Email)</label>
+        <input type="email" name="email" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" required autocomplete="new-password" />
+      </div>
+      <button type="submit">Create Account</button>
+    </form>
+    <div class="switch-link">
+      Already have an account? <a href="/login">Sign in</a>
+    </div>
+  </div>
+</body>
+</html>

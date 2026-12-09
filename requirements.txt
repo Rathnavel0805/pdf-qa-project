@@ -1,0 +1,12 @@
+flask
+flask-sqlalchemy
+flask-login
+werkzeug
+openai
+python-dotenv
+pymupdf
+python-docx
+azure-storage-blob
+requests
+beautifulsoup4
+gunicorn

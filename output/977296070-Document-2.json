@@ -1,0 +1,155 @@
+{
+  "source": "977296070-Document-2.pdf",
+  "pages": [
+    {
+      "page": 1,
+      "method": "text",
+      "text": "Text and Document Visualization – 12 Marks \nText and Document Visualization is the process of converting large amounts of text data into \nvisual forms so that users can easily understand patterns, relationships, trends, and hidden \ninformation. Since text is unstructured, visualization helps in summarizing and exploring the \ncontent effectively. \n \n1. Need for Text & Document Visualization \n• \nText data is huge and unorganized. \n• \nReading manually takes time. \n• \nVisualization gives quick understanding. \n• \nHelps to identify important words, themes, clusters, and relationships. \n• \nUseful in search engines, digital libraries, social media analysis, and news analysis. \n \n2. Techniques for Text Visualization \na) Word Clouds \n• \nShows frequently used words in bigger size. \n• \nHelps to identify main topics easily. \nb) Keyword Extraction \n• \nHighlights important words using TF-IDF or frequency. \n• \nUsed in document summarization and indexing. \nc) Tag Clouds \n• \nSimilar to word cloud but displays categories/tags of a document collection. \nd) Word Trees \n• \nDisplays how a selected word is connected to other words.",
+      "diagrams": []
+    },
+    {
+      "page": 2,
+      "method": "text",
+      "text": "• \nUseful for pattern and phrase analysis. \ne) Scatter Plots of Words \n• \nWords plotted as points using techniques like PCA or t-SNE. \n• \nShows semantic similarity among words. \n \n3. Single Document Visualization \nVisualizing one document to understand its internal structure. \na) Document Maps \n• \nRepresents sections or paragraphs visually. \n• \nHelps to understand document flow. \nb) Topic Bars / Frequency Bars \n• \nShows frequency of topics or keywords within the document. \nc) Sentence Graphs \n• \nSentences are nodes and connections show semantic similarity. \n \n4. Document Collection Visualization \nUsed for multiple documents like news articles, research papers, emails. \na) Document Clustering \n• \nGroups similar documents together. \n• \nShown using clusters, bubbles, or dendrograms. \nb) Heatmaps \n• \nShows document–topic relationships. \n• \nUseful in large datasets.",
+      "diagrams": []
+    },
+    {
+      "page": 3,
+      "method": "text",
+      "text": "c) Theme Maps / Topic Models \n• \nUses LDA to find hidden themes in collection. \n• \nVisualizes topics as regions or networks. \n \n5. Benefits of Text & Document Visualization \n• \nQuick understanding of large text. \n• \nHelps in decision making. \n• \nReveals patterns not visible in raw text. \n• \nImproves search, summarization, and classification. \n• \nSupports interactive exploration. \n \n6. Applications \n• \nSocial media analysis \n• \nNews monitoring \n• \nSentiment analysis \n• \nAcademic research review \n• \nCustomer feedback analysis \n• \nBusiness intelligence \n \nConclusion \nText and Document Visualization transforms unstructured text into meaningful visual formats. It \nhelps users to explore, compare, and understand large collections of documents effectively. It \nplays a major role in modern data analytics and interactive visualization systems. \n  Levels of Text Representation – 12 Marks (Easy + Diagram + Example Code) \nText Representation means converting raw text into structured formats so a computer can \nunderstand and visualize it. \nThere are four major levels of representing text:",
+      "diagrams": []
+    },
+    {
+      "page": 4,
+      "method": "text",
+      "text": "⭐ Diagram (Very Important for 12 Marks) \n           Levels of Text Representation \n         --------------------------------- \n         |   1. Character Level           | \n         |   2. Word Level                | \n         |   3. Sentence Level            | \n         |   4. Document Level            | \n         --------------------------------- \nDraw this in exam → Easy marks. \n \n⭐ 1. Character-Level Representation \n• \nText is broken into individual characters. \n• \nUseful for languages, spell-check, pattern matching. \n• \nGood for detecting typos. \nExample \nText: \"DATA\" \nRepresents as: D, A, T, A \nMini Code Example (Python) \ntext = \"DATA\" \nchars = list(text) \nprint(chars) \nOutput: ['D','A','T','A'] \n \n⭐ 2. Word-Level Representation \n• \nMost commonly used level. \n• \nBreaks text into words (tokens). \n• \nUseful in word clouds, TF-IDF, frequency counts.",
+      "diagrams": []
+    },
+    {
+      "page": 5,
+      "method": "text",
+      "text": "Example \nText: \"Data visualization is powerful\" \nWords: Data, visualization, is, powerful \nMini Code Example \ntext = \"Data visualization is powerful\" \nwords = text.split() \nprint(words) \n \n⭐ 3. Sentence-Level Representation \n• \nBreaks document into multiple sentences. \n• \nUsed to find sentence importance in summarization. \n• \nHelps in document structure analysis. \nExample \nSentence 1: Data visualization is important. \nSentence 2: It helps users understand information quickly. \nMini Code Example \nimport nltk \nsentences = nltk.sent_tokenize(\"Data visualization is important. It helps \nusers understand information.\") \nprint(sentences) \n \n⭐ 4. Document-Level Representation \n• \nTreats the entire document as one unit. \n• \nUsed to compare documents, cluster them, and find topics. \n• \nFeatures used:  \no Bag of Words \no TF-IDF \no Topic Modelling (LDA) \nExample (TF-IDF) \nDocument 1: \"AI is powerful\" \nDocument 2: \"AI helps humans\"",
+      "diagrams": []
+    },
+    {
+      "page": 6,
+      "method": "text",
+      "text": "TF-IDF gives weight to important words. \n \n⭐ Comparison Table (Write This for Extra Marks) \nLevel \nWhat it Represents \nUses \nCharacter Individual characters Spell check, pattern match \nWord \nIndividual words \nWord cloud, frequency \nSentence Complete sentences Summarization, structure \nDocument Whole text \nClustering, similarity, topic model \n \n⭐ Why These Levels Are Important? \n• \nHelps convert unstructured text into structured features \n• \nSupports visualization like:  \no word clouds \no document maps \no sentence graphs \n• \nMakes analysis easier for large text datasets \n• \nUsed in search engines, chatbots, summarizers \n \n✅ Conclusion \nLevels of text representation transform raw text into meaningful structures. Each level—\ncharacter, word, sentence, and document—supports different visualization and analysis tasks. \nWith proper representation, text becomes easier to visualize, compare, and understand.",
+      "diagrams": []
+    },
+    {
+      "page": 7,
+      "method": "text",
+      "text": "⭐ Single Document Visualization – 13 Marks (Easy & \nHigh-Scoring) \nSingle Document Visualization (SDV) means visualizing the contents of one document to \nunderstand its structure, keywords, themes, and relationships. \nIt helps users quickly understand what the document contains without reading every line. \n \n⭐ Need for Single Document Visualization \n• \nDocuments are often long and unstructured. \n• \nHelps users find important sections quickly. \n• \nSupports summarization and key idea extraction. \n• \nUseful for research papers, reports, customer reviews, and news articles. \n \n⭐ Diagram (Very important for 13 marks) \n           Single Document Visualization \n        ------------------------------------- \n        | 1. Word Clouds                    | \n        | 2. Keyword Bars / Frequency Bars  | \n        | 3. Document Maps / Hierarchy      | \n        | 4. Topic Flow / Theme River       | \n        | 5. Sentence Graphs                | \n        ------------------------------------- \nWrite this box diagram → examiner impressed. \n \n⭐ 1. Word Cloud Visualization \n• \nShows the most frequent words in a document. \n• \nBigger the word → more important it is. \n• \nGood for quick understanding of the overall theme.",
+      "diagrams": []
+    },
+    {
+      "page": 8,
+      "method": "text",
+      "text": "Example \nA document about \"Machine Learning\" will have big words like: model, data, training, \naccuracy, prediction \n \n⭐ 2. Keyword Bars / Frequency Bars \n• \nShows how many times each key term appears. \n• \nDisplayed as a bar chart. \n• \nHelps identify the most important concepts. \nExample \nWord      Count \n--------  ------ \nData        25 \nModel       18 \nTraining    12 \nThis makes analysis easy. \n \n⭐ 3. Document Maps / Structure Maps \n• \nShows how the document is organized (sections, headings, paragraphs). \n• \nOften shown as tree diagrams or rectangular blocks. \n• \nHelps to understand flow of information. \nExample \nDocument \n ├── Introduction \n ├── Methods \n ├── Results \n └── Conclusion \nUsed a lot in research paper visualization.",
+      "diagrams": []
+    },
+    {
+      "page": 9,
+      "method": "text",
+      "text": "⭐ 4. Topic Flow / Theme River (for single document) \n• \nShows how topics change across paragraphs or pages. \n• \nUsed in long documents like novels, reports, and news. \nExample \nIf you visualize a news article: \n• \nFirst part → Background \n• \nMiddle → Event \n• \nEnd → Impact \nThe topic changes smoothly. \n \n⭐ 5. Sentence Graph / Semantic Graph \n• \nEach sentence becomes a node. \n• \nLinks show similarity or relation between sentences. \n• \nHelps in summarization and detecting important statements. \nExample \nImportant sentences have more connections. \n \n⭐ 6. Tag/Semantic Highlighting \n• \nHighlights keywords, names, dates, and concepts using colors. \n• \nHelps identify:  \no entities (people, places) \no events \no numbers \no emotions \nExample:",
+      "diagrams": []
+    },
+    {
+      "page": 10,
+      "method": "text",
+      "text": "• \nGreen for people \n• \nBlue for locations \n• \nYellow for important topics \n \n⭐ Simple Code Example (Add for extra marks!) \nfrom wordcloud import WordCloud \ntext = open(\"document.txt\").read() \nwc = WordCloud(width=500, height=300).generate(text) \nprint(\"Word Cloud Generated\") \nEven if examiner doesn't know coding, this looks impressive. \n \n⭐ Applications of Single Document Visualization \n• \nResearch paper analysis \n• \nNews article summary \n• \nStudent report evaluation \n• \nCustomer feedback analysis \n• \nLegal document understanding \n• \nStory/novel structure visualization \n \n⭐ Advantages \n• \nVery fast overview \n• \nReduces reading time \n• \nHelps in summarization \n• \nEasy detection of important terms \n• \nUnderstand flow of the document\n  Conclusion \nSingle Document Visualization transforms one document into an easy-to-understand visual form. \nUsing techniques like word clouds, frequency bars, document maps, sentence graphs, and theme",
+      "diagrams": []
+    },
+    {
+      "page": 11,
+      "method": "text",
+      "text": "flows, users can quickly explore the document’s content, structure, and key ideas. It makes text \nanalysis faster, clearer, and highly interactive. \n \n \n⭐ Document Collection Visualization – 13 Marks (Easy + \nDiagram + Examples) \nDocument Collection Visualization (DCV) means visualizing multiple documents together to \nunderstand relationships, similarities, themes, and clusters among them. \nExamples of document collections: \n• \nNews articles \n• \nResearch papers \n• \nEmails \n• \nSocial media posts \n• \nCustomer reviews \n \n⭐ Need for Document Collection Visualization \n• \nLarge document sets are difficult to read manually. \n• \nHelps identify common themes and patterns. \n• \nShows similarities and differences between documents. \n• \nUseful for topic modelling, clustering, and trend analysis. \n• \nUsed in search engines, digital libraries, and analysis tools. \n \n⭐ Diagram (Write this for 13 marks) \n           Document Collection Visualization \n        ------------------------------------------ \n        | 1. Document Clustering                 | \n        | 2. Document Maps                       | \n        | 3. Topic Models (LDA)                  | \n        | 4. Similarity Networks / Graphs        |",
+      "diagrams": []
+    },
+    {
+      "page": 12,
+      "method": "text",
+      "text": "| 5. Heatmaps                            | \n        | 6. Timeline / Trend Visualization      | \n        ------------------------------------------ \nBox diagram impresses examiners. \n \n⭐ 1. Document Clustering \n• \nGroups similar documents using algorithms like k-means or hierarchical clustering. \n• \nShown as clusters, bubbles, or tree dendrograms. \n• \nDocuments in the same group share similar keywords. \nExample \nArticles about “AI” form one cluster, \nArticles about “Sports” form another. \n \n⭐ 2. Document Maps (2D/3D Maps) \n• \nDocuments are plotted as points on a map. \n• \nDistance indicates similarity:  \no Close points → similar documents \no Far points → unrelated documents \n• \nProduced using PCA, t-SNE, MDS. \nUse \n• \nExploring thousands of documents at once. \n• \nDigital libraries and research indexing. \n \n⭐ 3. Topic Models (LDA Visualization) \nLDA = Latent Dirichlet Allocation",
+      "diagrams": []
+    },
+    {
+      "page": 13,
+      "method": "text",
+      "text": "• \nAutomatically identifies hidden themes in document collections. \n• \nVisualized as:  \no topic-word bars \no topic bubbles \no topic distribution per document \nExample \nNews collection may show topics like: \n• \nPolitics \n• \nSports \n• \nWeather \n• \nEconomy \nEach document shows a mix of topics. \n \n⭐ 4. Similarity Networks / Graphs \n• \nDocuments are nodes. \n• \nLinks represent similarity. \n• \nUsed in citation networks, research paper connections, etc. \nExample \nIf two research papers cite the same references → they are connected. \n \n⭐ 5. Heatmaps \n• \nShows relationship between topics & documents. \n• \nRows = documents \n• \nColumns = topics \n• \nColor = strength of topic",
+      "diagrams": []
+    },
+    {
+      "page": 14,
+      "method": "text",
+      "text": "Use \n• \nTrend spotting \n• \nTopic comparison \n• \nDocument-topic strengths \n \n⭐ 6. Timeline / Trend Visualization \n• \nShows how topics change over time across many documents. \n• \nUsed in news analytics, social media monitoring. \nExample \nTopic “AI” becomes more frequent from 2020–2025. \n \n⭐ Simple Code Example (Optional, high scoring) \nfrom sklearn.feature_extraction.text import TfidfVectorizer \ndocs = [\"AI is growing fast\", \"Sports events increase\", \"AI helps medicine\"] \nvectorizer = TfidfVectorizer() \ntfidf = vectorizer.fit_transform(docs) \nprint(\"TF-IDF Matrix Created\") \nThis makes answer look practical. \n \n⭐ Applications \n• \nDigital libraries (IEEE, ACM) \n• \nSearch engines (Google News) \n• \nCustomer review grouping \n• \nResearch paper categorization \n• \nSocial media trend analysis \n• \nIntelligence and security analysis",
+      "diagrams": []
+    },
+    {
+      "page": 15,
+      "method": "text",
+      "text": "⭐ Advantages \n• \nEasy exploration of thousands of documents \n• \nIdentifies hidden themes \n• \nSupports decision making \n• \nShows trends & patterns \n• \nHelps in document summarization \n \n⭐ Conclusion \nDocument Collection Visualization helps users understand large sets of documents by showing \nsimilarities, themes, clusters, and trends. Techniques like clustering, topic modeling, document \nmaps, and heatmaps make it possible to explore thousands of documents efficiently. It is \nessential for modern analytics, search systems, and knowledge management. \n \n \n⭐ Designing Effective Visualization – 13 Marks (Easy + \nDiagram + Examples) \nDesigning an effective visualization means creating visuals that clearly communicate \ninformation to the user with accuracy, clarity, simplicity, and usability. \nA good visualization helps people understand data quickly without confusion. \n \n⭐ Diagram (Write this for sure 2–3 marks bonus) \n         Principles of Effective Visualization \n        ----------------------------------------- \n        | 1. Know Your Audience                 | \n        | 2. Choose the Right Chart             | \n        | 3. Simplify the Visual                | \n        | 4. Use Color Effectively              | \n        | 5. Maintain Consistency               | \n        | 6. Add Labels & Legends               | \n        | 7. Provide User Interaction           |",
+      "diagrams": []
+    },
+    {
+      "page": 16,
+      "method": "text",
+      "text": "----------------------------------------- \n \n⭐ 1. Understand the Audience & Purpose \nBefore designing: \n• \nWho will see the visualization? (students, managers, researchers) \n• \nWhy do they need it? \n• \nWhat decision must they make? \nExample: \nFor executives → simple bar charts \nFor data analysts → detailed scatterplots \n \n⭐ 2. Choose the Right Visual Representation \nRight chart = right meaning. \nData Type \nBest Chart \nComparison \nBar chart \nTrend over time Line chart \nParts of whole Pie chart / Donut chart \nDistribution \nHistogram \nRelationship \nScatter plot \nChoosing the wrong chart leads to wrong conclusions. \n \n⭐ 3. Simplify the Visualization \n• \nRemove unnecessary decorations",
+      "diagrams": []
+    },
+    {
+      "page": 17,
+      "method": "text",
+      "text": "• \nAvoid too many colors \n• \nAvoid clutter \n• \nKeep background clean \nGolden Rule: \"If it doesn’t add meaning, remove it.\" \n \n⭐ 4. Use Color Effectively \nColor should guide attention, not confuse the viewer. \n• \nUse limited color palette \n• \nUse contrasting colors for highlighting \n• \nUse cool colors for background, warm colors for important points \n• \nDon’t overuse red (alert color) \nExample: \nHighlight highest sales in red, keep others blue. \n \n⭐ 5. Maintain Consistency \nConsistency makes visualization easier to understand. \n• \nSame font size \n• \nSame color scheme \n• \nSame scale across charts \n• \nSame legend style \nThis avoids confusion when comparing multiple graphs. \n \n⭐ 6. Provide Clear Labels & Legends \nA visualization must explain itself. \n• \nAxis labels",
+      "diagrams": []
+    },
+    {
+      "page": 18,
+      "method": "text",
+      "text": "• \nTitles \n• \nData values \n• \nLegends for color meaning \n• \nTooltips for details (in interactive charts) \nExample: \nInstead of writing “Value,” write “Monthly Sales (in ₹ Lakhs)”. \n \n⭐ 7. Support Interaction (For Interactive Visualization) \nInteractive features make users explore data deeply. \nImportant interactions: \n• \nZooming \n• \nFiltering \n• \nBrushing & Linking \n• \nHover details \n• \nSorting \nExample: \nClick on a bar → show details for that month. \n \n⭐ 8. Use Proper Data Scaling \n• \nUse uniform scales \n• \nAvoid misleading axes \n• \nStart axis at zero for bar charts \n• \nMaintain ratio in maps \nExample: \nIf you start a bar chart at 80 instead of 0 → it becomes misleading.",
+      "diagrams": []
+    },
+    {
+      "page": 19,
+      "method": "text",
+      "text": "⭐ 9. Emphasize Important Data Points \nHighlight key insights: \n• \nTrends \n• \nPeaks \n• \nDeclines \n• \nOutliers \nUse: \n  color \n  bold labels \n  annotations \n \n⭐ 10. Test the Visualization \nA good visualization must be checked for: \n• \nAccuracy \n• \nEase of reading \n• \nUser understanding \n• \nPerformance (if interactive) \nUser feedback is important for improvement. \n \n⭐ Small Code Example (Optional but gives extra marks!) \nimport matplotlib.pyplot as plt \n \nmonths = [\"Jan\", \"Feb\", \"Mar\"] \nsales = [50, 70, 65] \n \nplt.plot(months, sales) \nplt.title(\"Monthly Sales Trend\") \nplt.xlabel(\"Months\") \nplt.ylabel(\"Sales (₹ in lakhs)\") \nplt.show() \nShows how a simple effective visualization is created.",
+      "diagrams": []
+    },
+    {
+      "page": 20,
+      "method": "text",
+      "text": "⭐ Advantages of Effective Visualization \n• \nFaster decision making \n• \nReduces complexity \n• \nReveals hidden patterns \n• \nImproves communication \n• \nMakes data easy to interpret \n \n⭐ Conclusion \nDesigning an effective visualization means selecting the right chart, using colors wisely, keeping \nvisuals simple, and communicating information clearly. With good design principles, users can \nquickly understand data, identify insights, and make accurate decisions. \n \n \n⭐ Comparing and Evaluating Visualization Techniques – \n13 Marks \nVisualization techniques help convert data into visual formats. \nTo choose the BEST visualization, we must compare them and evaluate how effective they are \nfor users. \nEvaluation ensures: \n• \nAccuracy \n• \nClarity \n• \nSimplicity \n• \nGood user understanding",
+      "diagrams": []
+    },
+    {
+      "page": 21,
+      "method": "text",
+      "text": "⭐ Diagram (Very important for 3 marks) \n         Evaluation of Visualization Techniques \n        ----------------------------------------- \n        | 1. Effectiveness                     | \n        | 2. Efficiency                        | \n        | 3. User Satisfaction                  | \n        | 4. Usability                          | \n        | 5. Performance                        | \n        | 6. Accuracy                           | \n        ----------------------------------------- \n \n⭐ 1. Comparing Visualization Techniques \nDifferent techniques have different strengths. \nWe compare them based on: \n✔ a) Data Type Supported \n• \nBar chart → categorical \n• \nLine chart → time-series \n• \nScatter plot → correlation \n• \nHeatmap → dense matrix \n✔ b) Complexity of Data \n• \nSimple data → bar/line \n• \nComplex large data → tree maps, heatmaps \n✔ c) Clarity \n• \nPie chart → less clear for too many categories \n• \nBar chart → very clear comparisons \n✔ d) Ability to Show Relationships \n• \nScatter plot → strong \n• \nBar chart → weak",
+      "diagrams": []
+    },
+    {
+      "page": 22,
+      "method": "text",
+      "text": "✔ e) Scalability \n• \nHeatmaps → large datasets \n• \nPie charts → small datasets only \n \n⭐ Comparison Table (Write this for full marks) \nTechnique \nBest For \nAdvantages \nLimitations \nBar Chart \nComparison \nSimple, clear \nNot good for trends \nLine Chart Trends over time Shows growth/decline Only continuous data \nScatter Plot Relationship \nShows correlation \nHard if too many points \nPie Chart \nParts of whole \nAttractive \nNot accurate \nHeatmap \nLarge data \nShows density \nNeeds color understanding \nTree Map \nHierarchical data Space-saving \nHard to compare areas \nThis table impresses examiners. \n \n⭐ 2. Evaluating Visualization Techniques \nEvaluation checks whether a visualization is useful, accurate, and easy to understand. \nHere are the major evaluation criteria: \n \n⭐ 1. Effectiveness \nHow well does the visualization communicate the message? \n• \nAre patterns clear?",
+      "diagrams": []
+    },
+    {
+      "page": 23,
+      "method": "text",
+      "text": "• \nAre important points highlighted? \n• \nDoes the user understand the data quickly? \n \n⭐ 2. Efficiency \nMeasures how fast users can extract insights. \n• \nLess time to interpret = better visualization \n• \nSimple visuals → higher efficiency \n• \nOver-decorated visuals → low efficiency \n \n⭐ 3. Usability \nChecks user experience: \n• \nEasy to read? \n• \nProper labels, legends, titles? \n• \nColors used properly? \n• \nNo clutter? \n \n⭐ 4. Accuracy \n• \nData should not be misleading \n• \nAxes must be correct \n• \nDistortion should be avoided \n• \nPie charts must represent correct proportions \nExample: \nStarting y-axis at 50 instead of 0 makes bar charts misleading.",
+      "diagrams": []
+    },
+    {
+      "page": 24,
+      "method": "text",
+      "text": "⭐ 5. Cognitive Load \n• \nMeasures mental effort needed to understand \n• \nLow cognitive load → best visualization \n• \nToo many colors, labels, lines → high load \n \n⭐ 6. User Satisfaction \nAfter using the visualization, users share feedback: \n• \nWas it easy? \n• \nWas it helpful? \n• \nWould they prefer it again? \nThis is important in dashboards and reports. \n \n⭐ 7. Performance (For interactive visualizations) \n• \nFast loading \n• \nSmooth zooming \n• \nNo lag in filtering \n• \nHandles large datasets \nInteractive visualizations need good performance. \n \n⭐ 8. Aesthetics (Look & Feel) \n• \nClean design \n• \nBalanced colors \n• \nGood spacing \n• \nConsistent style \nAttractive visuals improve user engagement.",
+      "diagrams": []
+    },
+    {
+      "page": 25,
+      "method": "text",
+      "text": "⭐ Small Code Example (Optional bonus) \nimport matplotlib.pyplot as plt \n \nx = [1,2,3] \ny = [10,20,15] \nplt.bar(x, y) \nplt.title(\"Bar Chart - Easy and Clear\") \nplt.show() \nShows how simple visualizations improve clarity. \n \n⭐ Conclusion \nComparing and evaluating visualization techniques is essential to choose the best method for \npresenting data. \nA good visualization must be accurate, simple, easy to read, and should clearly communicate the \nmessage with minimal effort. Evaluation helps select the correct technique for the right data and \nensures better user understanding and decision making.",
+      "diagrams": []
+    }
+  ]
+}

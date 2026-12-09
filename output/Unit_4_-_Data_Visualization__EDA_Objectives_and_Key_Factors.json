@@ -1,0 +1,1024 @@
+{
+  "source": "Unit_4_-_Data_Visualization__EDA_Objectives_and_Key_Factors.pdf",
+  "pages": [
+    {
+      "topic": "Master of Computer Applications (Anna University) Document Cover Page",
+      "text": "studocu\nVnd.openxmlformats-officedocument\nMaster of Computer Applications (Anna University)\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)\nStudocu is not sponsored or endorsed by any college or university",
+      "definitions": [],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Studocu Access QR Code",
+          "type": "other",
+          "steps": [],
+          "description": "A QR code placed in the center of the page that allows users to scan and open the digital version of this document on the Studocu platform."
+        }
+      ],
+      "unclear": [],
+      "page": 1,
+      "method": "vision"
+    },
+    {
+      "topic": "Data Visualization and Exploration",
+      "text": "Unit 4\nData Visualization and Exploration\nVisualization Objectives and Key Factors\n1. Data visualization is the graphical representation of data using charts, graphs, and maps to make it easier to understand, while Exploratory Data Analysis (EDA) is a data analysis approach that uses visual methods to summarize data's main characteristics. Both aim to identify patterns, find anomalies, and communicate insights, with visualization often being a key component of EDA.\nData Visualization\nWhat it is: The practice of translating information into a visual context to make it easier for the human brain to understand and find insights.\nKey elements: Uses visual elements like charts, graphs, and maps to present information.\nPurpose: Helps spot patterns, trends, and outliers quickly, enabling faster and smarter decisions. It can also make complex data accessible to a broader audience.\nExploratory Data Analysis (EDA)\nWhat it is:\nAn approach to analyzing data sets to summarize their main characteristics, often using statistical graphics and other data visualization methods.\nPurpose:\nTo understand what the data can tell us before formal modeling or hypothesis testing, to check assumptions, and to identify relationships, outliers, and other important features.\nRole of visualization:\nData visualization is a primary tool in EDA, allowing analysts to \"see\" the data and uncover hidden patterns that would be difficult to find in raw numbers alone.\nHow they work together\nEDA is the \"why,\" visualization is the \"how\":\nEDA is the overall analytical process of exploring data, while data visualization is the technique used within that process.\nIterative process:\nEDA often involves an iterative process of creating quick, exploratory visualizations to understand the data, which then informs further analysis and more refined visualizations.\nTwo main types:\nExploratory visualizations: Created to help the analyst discover patterns.\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Data visualization: The practice of translating information into a visual context to make it easier for the human brain to understand and find insights.",
+        "Exploratory Data Analysis (EDA): An approach to analyzing data sets to summarize their main characteristics, often using statistical graphics and other data visualization methods.",
+        "Exploratory visualizations: Created to help the analyst discover patterns."
+      ],
+      "formulas": [],
+      "diagrams": [],
+      "unclear": [],
+      "page": 2,
+      "method": "vision"
+    },
+    {
+      "topic": "Objectives of Data Visualization",
+      "text": "Explanatory visualizations: Created to communicate understood patterns to others. 2. Objectives of Data Visualization. Goal of data visualization: The overarching purpose of data visualization is to transform raw, complex datasets into intuitive and engaging visual stories. This process makes information more accessible and understandable, ultimately enhancing human understanding and supporting more informed decision-making. Instead of sifting through massive spreadsheets, visualizations allow people to quickly identify key takeaways. Objectives of data visualization. Understanding Data Distribution. Description: This objective focuses on analyzing a variable to see how its values are spread out. It involves identifying the \"center\" of the data (central tendency), the degree of variation from the center (spread), the asymmetry (skewness), and any unusual or extreme values (outliers). Example Visualization: Histogram: Displays the frequency distribution of a continuous variable by grouping data into specific intervals or \"bins.\" The height of each bar shows the count of data points in that bin. Box plot: Summarizes the five-number summary of a dataset (minimum, first quartile, median, third quartile, and maximum). It is particularly useful for detecting skewness and spotting outliers. Identifying Relationships. Description: This objective is about exploring correlations or dependencies between two or more variables. It helps to answer questions like, \"Do these two variables affect each other, and if so, how?\". Example Visualization: Scatter plot: Plots data points on a graph to show the relationship between two numerical variables. It can reveal a positive correlation (as one variable increases, the other tends to increase), a negative correlation, or no correlation. Pair plot: Creates a grid of scatter plots for every combination of variables in a dataset. It is used to get a high-level overview of the relationships between multiple variables. Detecting Patterns & Trends",
+      "definitions": [
+        "Explanatory visualizations: Created to communicate understood patterns to others.",
+        "Histogram: Displays the frequency distribution of a continuous variable by grouping data into specific intervals or \"bins.\"",
+        "Box plot: Summarizes the five-number summary of a dataset (minimum, first quartile, median, third quartile, and maximum).",
+        "Scatter plot: Plots data points on a graph to show the relationship between two numerical variables.",
+        "Pair plot: Creates a grid of scatter plots for every combination of variables in a dataset."
+      ],
+      "formulas": [],
+      "diagrams": [],
+      "unclear": [],
+      "page": 3,
+      "method": "vision"
+    },
+    {
+      "topic": "Objectives of Data Visualization and Chart Types",
+      "text": "Description: This involves finding meaningful trends and recurring patterns in data, often over time or across different categories. It helps uncover insights about behavior and performance.\n\nExample Visualization:\nLine chart: Shows data points over a continuous period, making it ideal for visualizing trends over time, such as stock market changes or website traffic.\nHeatmap: Uses color intensity to represent data values in a two-dimensional grid. It is effective for identifying patterns and correlations in large datasets, such as website click behavior.\n\nComparing Categories\nDescription: The purpose is to compare values across different groups or categories, such as sales performance by region or product category.\n\nExample Visualization:\nBar chart: Compares different categories using rectangular bars. The length of each bar represents its value, making it easy to see which category is the biggest or smallest.\nGrouped bar chart: Compares multiple sub-categories within a larger category by grouping related bars together. This allows for side-by-side comparisons of different data series.\n\nHighlighting Outliers & Anomalies\nDescription: This objective focuses on identifying unusual data points that differ significantly from other observations. These anomalies can signal errors, fraud, or interesting insights.\n\nExample Visualization:\nBox plot: Clearly shows outliers as individual points that fall outside the \"whiskers\" of the plot. This makes them easy to spot at a glance.\nScatter plot: Can also be used to highlight outliers, which appear as points that are far removed from the general cluster of data.\n\nCommunicating Insights\nDescription: The final goal is to clearly and effectively present data-driven findings to stakeholders, especially those who may not be technical experts. This turns complex analysis into a compelling story.\n\nExample Visualization:\nInfographics: Combine data visuals with text and other design elements to tell a complete and engaging story. They are effective for simplifying complex topics.\n\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Line chart: Shows data points over a continuous period, making it ideal for visualizing trends over time, such as stock market changes or website traffic.",
+        "Heatmap: Uses color intensity to represent data values in a two-dimensional grid; effective for identifying patterns and correlations in large datasets.",
+        "Bar chart: Compares different categories using rectangular bars where the length of each bar represents its value.",
+        "Grouped bar chart: Compares multiple sub-categories within a larger category by grouping related bars together for side-by-side comparisons.",
+        "Box plot: Clearly shows outliers as individual points that fall outside the \"whiskers\" of the plot.",
+        "Scatter plot: Used to highlight outliers which appear as points that are far removed from the general cluster of data.",
+        "Infographics: Combine data visuals with text and other design elements to tell a complete story and simplify complex topics."
+      ],
+      "formulas": [],
+      "diagrams": [],
+      "unclear": [],
+      "page": 4,
+      "method": "vision"
+    },
+    {
+      "topic": "Data Visualization Objectives and Key Factors",
+      "text": "Dashboards: A collection of multiple visualizations on a single screen, providing a holistic, real-time overview of key performance indicators (KPIs). They are interactive, allowing stakeholders to explore the data dynamically.\n\nObjective: Understanding Data Distribution\nDescription: Identify central tendency, spread, skewness, and outliers.\nExample Visualization: Histogram, Box plot\n\nObjective: Identifying Relationships\nDescription: Explore correlations or dependencies between variables.\nExample Visualization: Scatter plot, Pair plot\n\nObjective: Detecting Patterns & Trends\nDescription: Find temporal or categorical trends.\nExample Visualization: Line chart, Heatmap\n\nObjective: Comparing Categories\nDescription: Compare values across groups.\nExample Visualization: Bar chart, Grouped bar chart\n\nObjective: Highlighting Outliers & Anomalies\nDescription: Detect unusual data points.\nExample Visualization: Box plot, Scatter plot\n\nObjective: Communicating Insights\nDescription: Present data-driven findings clearly to stakeholders.\nExample Visualization: Infographics, Dashboards\n\nGoal: Transform complex data into intuitive visual stories that aid decision-making and enhance understanding. (Sharma, 2023; Schwabish, 2021)\n\n3. Key Factors for Effective Visualization\nEffective data visualization requires clarity, simplicity, accuracy, and a clear purpose, which are achieved by knowing your audience, choosing the right chart type, using clear labels and a consistent color scheme, and avoiding unnecessary clutter. Key factors include defining a clear purpose and audience, keeping the visualization simple and uncluttered, selecting the most appropriate chart type for the data, ensuring accuracy and consistency, and using colors strategically to highlight key information.\n\nClarity and simplicity\n\n● Know your audience and purpose: Tailor the visualization to your audience's level of understanding and ensure it has a clear, defined goal.\n● Keep it simple: Avoid unnecessary complexity. A simple, clean design is often more effective than a cluttered one.",
+      "definitions": [
+        "Dashboards: A collection of multiple visualizations on a single screen, providing a holistic, real-time overview of key performance indicators (KPIs).",
+        "Understanding Data Distribution: Identifying central tendency, spread, skewness, and outliers.",
+        "Identifying Relationships: Exploring correlations or dependencies between variables.",
+        "Detecting Patterns & Trends: Finding temporal or categorical trends.",
+        "Comparing Categories: Comparing values across groups.",
+        "Highlighting Outliers & Anomalies: Detecting unusual data points.",
+        "Communicating Insights: Presenting data-driven findings clearly to stakeholders."
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Visualization Objectives, Descriptions, and Examples",
+          "type": "table",
+          "steps": [
+            "Objective: Understanding Data Distribution -> Description: Identify central tendency, spread, skewness, and outliers -> Example: Histogram, Box plot",
+            "Objective: Identifying Relationships -> Description: Explore correlations or dependencies between variables -> Example: Scatter plot, Pair plot",
+            "Objective: Detecting Patterns & Trends -> Description: Find temporal or categorical trends -> Example: Line chart, Heatmap",
+            "Objective: Comparing Categories -> Description: Compare values across groups -> Example: Bar chart, Grouped bar chart",
+            "Objective: Highlighting Outliers & Anomalies -> Description: Detect unusual data points -> Example: Box plot, Scatter plot",
+            "Objective: Communicating Insights -> Description: Present data-driven findings clearly to stakeholders -> Example: Infographics, Dashboards"
+          ],
+          "description": "A table summarizing the primary goals of data visualization, the specific descriptive tasks involved, and the common chart types used to achieve them."
+        }
+      ],
+      "unclear": [],
+      "page": 5,
+      "method": "vision"
+    },
+    {
+      "topic": "Guidelines for Effective Data Visualization",
+      "text": "Label clearly: Ensure all elements, including axes and data points, are labeled precisely and concisely.\nUse intuitive visual cues: Make sure the design is easy to understand at a glance.\nAccuracy and consistency\nChoose the right chart type: Select a chart that is appropriate for the data and the message you want to convey.\nUse correct scales: Avoid misleading or inconsistent scales that can distort the data.\nBe consistent: Maintain consistency in design elements like colors and fonts throughout the visualization.\nEnsure accuracy: The visualization must accurately represent the data and not add information that isn't there.\nEffective use of color and design\nUse color purposefully: Use color to highlight important information, differentiate categories, or show trends, but avoid overly bright or clashing colors that distract the viewer.\nCreate a visual hierarchy: Draw attention to the most important data points and insights, while keeping less critical information in the background.\nAvoid distracting elements: Remove any text or graphics that do not add value or serve a purpose.\nEmbrace negative space: Proper spacing makes a visualization easier to read and less overwhelming.\nA. Clarity and Simplicity\nUse minimal and relevant elements — avoid clutter.\nLabel axes and legends clearly.\nEnsure color and design do not distract from data. (Schwabish, 2021)\nB. Audience Awareness\nTailor visualizations based on audience knowledge and purpose.\nTechnical audiences → more detailed plots.\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Visual hierarchy: Drawing attention to the most important data points and insights while keeping less critical information in the background.",
+        "Negative space: Proper spacing that makes a visualization easier to read and less overwhelming.",
+        "Accuracy: The visualization must accurately represent the data and not add information that isn't there.",
+        "Audience Awareness: Tailoring visualizations based on audience knowledge and purpose."
+      ],
+      "formulas": [],
+      "diagrams": [],
+      "unclear": [],
+      "page": 6,
+      "method": "vision"
+    },
+    {
+      "topic": "Data Representation and Presentation",
+      "text": "Non-technical audiences → simplified visuals and storytelling. (Sharma, 2023)\nC. Data Quality and Accuracy\n● Ensure data integrity: no missing or inconsistent values.\n● Visuals should represent data truthfully (avoid distortion). (Mukhiya & Ahmed, 2020)\nD. Choice of Visualization Type\n● Choose the chart that fits the data type and analytical goal.\n    ○ Categorical data → bar/pie charts\n    ○ Continuous data → histograms, scatter plots\n    ○ Time-series → line charts\n    (Sharma, 2023)\nE. Use of Color and Design Principles\n● Use color to highlight key points, not as decoration.\n● Maintain contrast for readability.\n● Be mindful of color-blind accessibility. (Schwabish, 2021)\nF. Interactivity and Exploration\n● Interactive tools (Plotly, Dash, Tableau) enhance user engagement.\n● Enable filtering, zooming, and dynamic comparisons for deeper insights. (Mukhiya & Ahmed, 2020)\nData Representation and Presentation\nData representation is the process of encoding data into a format that computers can understand and process, while data presentation is the visual or textual display of that data to an audience. Data representation converts raw data into a usable structure, and presentation then organizes that structured data into understandable forms like charts, graphs, or tables for clarity and insight.\nData Representation\n● Definition: A technique for converting raw data into a structured format for storage, processing, and transmission by a computer.\n● Purpose: To make data understandable and manipulable by machines.\n● How it works: Computers convert various data types (text, numbers, images, etc.) into machine-readable code.\n\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Data representation: The process of encoding data into a format that computers can understand and process; a technique for converting raw data into a structured format for storage, processing, and transmission by a computer.",
+        "Data presentation: The visual or textual display of data to an audience, organizing structured data into understandable forms like charts, graphs, or tables for clarity and insight."
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Choice of Visualization Type",
+          "type": "table",
+          "steps": [
+            "Categorical data -> bar/pie charts",
+            "Continuous data -> histograms, scatter plots",
+            "Time-series -> line charts"
+          ],
+          "description": "Guidelines for choosing the correct visualization format based on the nature of the dataset (categorical, continuous, or time-series)."
+        }
+      ],
+      "unclear": [],
+      "page": 7,
+      "method": "vision"
+    },
+    {
+      "topic": "Data Presentation and Representation",
+      "text": "Example: Converting a written sentence into a series of binary codes.\nData Presentation\nDefinition:\nThe visual or textual display of data to an audience to convey information effectively.\nPurpose:\nTo simplify complex information, highlight trends, and make data easy to understand and analyze.\nMethods:\nTextual: Presenting data in a descriptive, narrative format.\nTabular: Organizing data into a table with rows and columns.\nGraphical: Using visual tools like charts and graphs.\nExamples of graphical presentation:\nBar graphs: Used to compare different categories.\nLine graphs: Used to show trends over time.\nPie charts: Used to show proportions or percentages of a whole.\nHistograms: Used to show the distribution of numerical variables.\nRelationship between representation and presentation\nData must first be represented in a computer-readable format before it can be processed and analyzed.\nOnce processed, the analyzed data can then be presented visually using charts or tables to be understood by humans.\nThink of data representation as the \"internal\" structure for a computer, and data presentation as the \"external\" display for a human audience.\n1. Introduction\nData Representation refers to the methods and formats used to organize, store, and display data for analysis.\nData Presentation focuses on how insights and findings are communicated visually or verbally to an audience.\nTogether, they form a crucial step in the data analysis and reporting process, turning raw data into meaningful information.\nstudocu Scan to open on Studocu Downloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Data Presentation: The visual or textual display of data to an audience to convey information effectively.",
+        "Textual Method: Presenting data in a descriptive, narrative format.",
+        "Tabular Method: Organizing data into a table with rows and columns.",
+        "Graphical Method: Using visual tools like charts and graphs.",
+        "Bar graphs: Used to compare different categories.",
+        "Line graphs: Used to show trends over time.",
+        "Pie charts: Used to show proportions or percentages of a whole.",
+        "Histograms: Used to show the distribution of numerical variables.",
+        "Data Representation: Refers to the methods and formats used to organize, store, and display data for analysis."
+      ],
+      "formulas": [],
+      "diagrams": [],
+      "unclear": [],
+      "page": 8,
+      "method": "vision"
+    },
+    {
+      "topic": "Objectives and Types of Data Representation",
+      "text": "References: Mukhiya & Ahmed (2020); Sharma (2023); Schwabish (2021)\n2. Objectives of Data Representation and Presentation\nObjective Description\nSimplify Complex Data: Convert large data sets into understandable visual or tabular formats.\nEnhance Understanding: Help users quickly grasp key patterns, trends, and relationships.\nSupport Decision-Making: Present findings that guide business or research actions.\nEnsure Accuracy and Clarity: Represent data truthfully without misleading visuals.\nFacilitate Communication: Share insights effectively with diverse audiences.\n3. Types of Data Representation\nA. Textual Representation\nUses written summaries, descriptive statistics, or reports.\nSuitable for qualitative data or summarizing quantitative findings.\nExample: “The average customer satisfaction score increased by 12% from 2023 to 2024.”\nB. Tabular Representation\nPresents data in rows and columns for organized comparison.\nIdeal for precise, numerical, or categorical data.\nExample: Frequency tables, pivot tables. (Mukhiya & Ahmed, 2020)\nC. Graphical Representation\nConverts numerical data into visual formats to identify trends, patterns, and relationships.\nCommon types:\nBar charts – compare categorical data\nHistograms – show frequency distributions\nPie charts – display proportions\nLine charts – visualize trends over time\nScatter plots – reveal relationships or correlations\nBox plots – show spread and outliers (Sharma, 2023)\nScan to open on Studocu. Downloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Textual Representation: Uses written summaries, descriptive statistics, or reports to represent data.",
+        "Tabular Representation: Presents data in rows and columns for organized comparison.",
+        "Graphical Representation: Converts numerical data into visual formats to identify trends, patterns, and relationships.",
+        "Bar charts: compare categorical data",
+        "Histograms: show frequency distributions",
+        "Pie charts: display proportions",
+        "Line charts: visualize trends over time",
+        "Scatter plots: reveal relationships or correlations",
+        "Box plots: show spread and outliers"
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Objectives of Data Representation and Presentation",
+          "type": "table",
+          "steps": [
+            "Simplify Complex Data: Convert large data sets into understandable visual or tabular formats.",
+            "Enhance Understanding: Help users quickly grasp key patterns, trends, and relationships.",
+            "Support Decision-Making: Present findings that guide business or research actions.",
+            "Ensure Accuracy and Clarity: Represent data truthfully without misleading visuals.",
+            "Facilitate Communication: Share insights effectively with diverse audiences."
+          ],
+          "description": "A mapping of the key objectives of data presentation to their specific functional descriptions."
+        }
+      ],
+      "unclear": [],
+      "page": 9,
+      "method": "vision"
+    },
+    {
+      "topic": "Data Presentation Techniques and Principles",
+      "text": "D. Geographical Representation\nDisplays data using maps to show spatial patterns.\nExample: Heatmaps, choropleth maps for population or sales density.\n4. Data Presentation Techniques\nA. Static Presentation\nFixed visualizations (charts, tables, infographics).\nIdeal for reports, research papers, and print media.\nB. Interactive Presentation\nDynamic dashboards or visualizations allowing filtering, zooming, or drill-downs.\nTools: Tableau, Power BI, Plotly, Dash, Matplotlib (interactive mode).\n(Mukhiya & Ahmed, 2020)\nC. Storytelling with Data\nCombine visuals, narrative, and context to engage the audience.\nUse annotation, flow, and emphasis to convey the main message.\n(Schwabish, 2021)\n5. Key Principles for Effective Data Presentation\nPrinciple | Explanation\nClarity | Avoid clutter; ensure visuals are easy to interpret.\nAccuracy | Use correct scales and proportions to avoid misleading audiences.\nRelevance | Include only data that supports the objective.\nConsistency | Maintain consistent colors, fonts, and labeling styles.\nAccessibility | Ensure visuals are readable and color-blind friendly.\nEngagement | Use interactivity and storytelling to sustain attention.\n(Schwabish, 2021; Sharma, 2023)\n6. Tools for Data Representation and Presentation\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Geographical Representation: Displays data using maps to show spatial patterns, such as heatmaps or choropleth maps.",
+        "Static Presentation: Fixed visualizations like charts and tables used for print media and reports.",
+        "Interactive Presentation: Dynamic visualizations that allow for filtering, zooming, or drill-downs using digital tools.",
+        "Storytelling with Data: A technique combining visuals, narrative, and context to convey a main message and engage the audience.",
+        "Clarity: Avoiding clutter to ensure visuals are easy to interpret.",
+        "Accuracy: Using correct scales and proportions to avoid misleading the audience.",
+        "Relevance: Including only data that supports the specific objective.",
+        "Consistency: Maintaining uniform colors, fonts, and labeling styles.",
+        "Accessibility: Ensuring visualizations are readable and color-blind friendly.",
+        "Engagement: Using interactivity and storytelling to keep the audience's attention."
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Key Principles for Effective Data Presentation",
+          "type": "table",
+          "steps": [],
+          "description": "A table listing six core principles (Clarity, Accuracy, Relevance, Consistency, Accessibility, Engagement) and their corresponding explanations for how to present data effectively."
+        }
+      ],
+      "unclear": [],
+      "page": 10,
+      "method": "vision"
+    },
+    {
+      "topic": "Stages of Data Visualization",
+      "text": "Python Libraries: matplotlib, seaborn, plotly, pandas, altair\nDashboard Tools: Tableau, Power BI, Google Data Studio\nPresentation Tools: PowerPoint, Canva, Flourish, Jupyter Notebooks\n(Mukhiya & Ahmed, 2020; Sharma, 2023)\n\n7. Common Mistakes to Avoid\n- Using inappropriate chart types (e.g., pie charts for too many categories)\n- Overloading visuals with unnecessary elements\n- Misleading scales or truncated axes\n- Ignoring audience needs or technical understanding\n\nStages of Data Visualization\n1. Introduction\n- Data Visualization is a systematic process of converting raw data into meaningful visual formats to explore, analyze, and communicate insights.\n- It involves several sequential stages, each contributing to accurate, effective, and insightful graphical representation.\n\n2. Key Stages of Data Visualization\nStage 1: Data Collection and Acquisition\n- Objective: Gather relevant and reliable data from various sources.\n- Activities:\n  - Identify data needs based on the research or business question.\n  - Collect data from databases, APIs, surveys, files, or web scraping.\n  - Ensure ethical and legal data usage.\n- Tools: SQL, Python (Pandas, requests), APIs, Excel.\n(Mukhiya & Ahmed, 2020)",
+      "definitions": [
+        "Data Visualization: A systematic process of converting raw data into meaningful visual formats to explore, analyze, and communicate insights."
+      ],
+      "formulas": [],
+      "diagrams": [],
+      "unclear": [],
+      "page": 11,
+      "method": "vision"
+    },
+    {
+      "topic": "Stages of Data Preparation, Analysis, and Visualization",
+      "text": "Stage 2: Data Cleaning and Preparation\nObjective: Ensure data accuracy, completeness, and consistency.\nActivities:\n- Handle missing or null values.\n- Remove duplicates and irrelevant variables.\n- Format data types and normalize scales.\n- Feature engineering (if needed).\nImportance: Clean data ensures valid and meaningful visualizations. (Sharma, 2023)\n\nStage 3: Data Exploration and Analysis\nObjective: Understand data structure, detect patterns, and identify relationships.\nActivities:\n- Perform Exploratory Data Analysis (EDA).\n- Use summary statistics (mean, median, mode).\n- Visualize preliminary graphs (histograms, scatter plots, box plots).\nOutcome: Gain insights that guide the selection of final visualization techniques. (Mukhiya & Ahmed, 2020; Sharma, 2023)\n\nStage 4: Data Visualization Design and Selection\nObjective: Choose the most appropriate visualization methods and design layout.\nActivities:\n- Match chart types with data types and goals:\n  - Categorical data -> Bar, Pie\n  - Continuous data -> Histogram, Line\n  - Relationships -> Scatter, Heatmap\n  - Composition -> Stacked Bar, Area Chart\n- Define visual hierarchy and color schemes.\n- Decide between static vs. interactive formats.",
+      "definitions": [
+        "EDA: Exploratory Data Analysis, a process to understand data structure and identify patterns.",
+        "Feature engineering: The process of creating new features or modifying existing ones to improve model performance."
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Data Type and Goal to Chart Mapping",
+          "type": "table",
+          "steps": [
+            "Categorical data -> Bar, Pie",
+            "Continuous data -> Histogram, Line",
+            "Relationships -> Scatter, Heatmap",
+            "Composition -> Stacked Bar, Area Chart"
+          ],
+          "description": "A mapping guide provided in Stage 4 to help choose the correct visualization method based on the data type and the goal of the visualization."
+        }
+      ],
+      "unclear": [],
+      "page": 12,
+      "method": "vision"
+    },
+    {
+      "topic": "Stages of Visualization Creation and Evaluation",
+      "text": "Principles: Clarity, simplicity, and audience relevance. (Schwabish, 2021)\n\nStage 5: Visualization Creation and Implementation\nObjective: Build and refine visualizations using appropriate tools or libraries.\nActivities:\n- Use tools like Matplotlib, Seaborn, Plotly, Tableau, Power BI.\n- Apply consistent colors, legends, and labels.\n- Ensure accessibility (color contrast, font size).\nOutcome: Ready-to-present visualizations that communicate key findings. (Sharma, 2023)\n\nStage 6: Interpretation and Insight Extraction\nObjective: Derive meaningful conclusions from visual patterns.\nActivities:\n- Identify trends, correlations, outliers, and anomalies.\n- Compare with hypotheses or expectations.\n- Draw insights that support decision-making. (Mukhiya & Ahmed, 2020)\n\nStage 7: Presentation and Communication\nObjective: Communicate findings effectively to stakeholders.\nActivities:\n- Create reports, dashboards, or storytelling visualizations.\n- Use clear titles, annotations, and narratives.\n- Tailor presentation style to audience type (technical/non-technical).\nTools: Tableau, Power BI, Jupyter Notebook, Canva. (Schwabish, 2021)\n\nStage 8: Evaluation and Feedback\nObjective: Assess the effectiveness and accuracy of the visualization.\n\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Stage 5: Visualization Creation and Implementation: The process of building and refining visualizations using appropriate tools or libraries to communicate key findings.",
+        "Stage 6: Interpretation and Insight Extraction: The process of deriving meaningful conclusions from visual patterns, such as trends, correlations, and anomalies.",
+        "Stage 7: Presentation and Communication: The process of effectively sharing findings with stakeholders using tailored narratives and clear visuals.",
+        "Stage 8: Evaluation and Feedback: The assessment of a visualization's effectiveness and accuracy."
+      ],
+      "formulas": [],
+      "diagrams": [],
+      "unclear": [],
+      "page": 13,
+      "method": "vision"
+    },
+    {
+      "topic": "Data Visualization Tools and Activities",
+      "text": "Activities:\n\nReview visuals for clarity, accuracy, and design consistency.\nCollect feedback from peers or audience.\nRefine or adjust based on usability and understanding.\nOutcome: Improved, audience-centered visualization.\n(Sharma, 2023)\n\nVisualization Tools\n\nA visualization tool is software that turns complex data into visual formats like charts, graphs, and maps, making it easier to identify trends, patterns, and outliers. Popular examples include Tableau, Microsoft Power BI, and Looker Studio, which are used for business intelligence, data analysis, and creating dashboards. Other tools range from free, open-source options for specific tasks to comprehensive platforms with advanced features like AI-powered insights and embedding capabilities.\n\nYou can watch this video to learn about the best data visualization tools for 2025:\n\nTypes of visualization tools\n\nBusiness Intelligence (BI) Platforms:\nThese are comprehensive tools that often connect to various data sources to create interactive dashboards and reports.\nTableau: Known for its visual storytelling capabilities.\nMicrosoft Power BI: Offers AI-driven insights and integrates with other Microsoft products.\nLooker Studio (Google): A free, cloud-based option that is highly extensible with other Google services.\nZoho Analytics: A versatile platform that also offers accessibility for smaller teams.\n\nOpen-Source Tools:\nThese are often free and provide high levels of customization for developers.\nApache Superset: A powerful, open-source BI tool built at Airbnb that requires some infrastructure.\nRographs: An open-source tool focused on design and teaching, built on the D3JS library for vector graphics.\nPlotly: A developer-focused option known for advanced customizations.\n\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Visualization tool: software that turns complex data into visual formats like charts, graphs, and maps, making it easier to identify trends, patterns, and outliers.",
+        "Business Intelligence (BI) Platforms: Comprehensive tools that often connect to various data sources to create interactive dashboards and reports.",
+        "Tableau: A tool known for its visual storytelling capabilities.",
+        "Microsoft Power BI: A tool that offers AI-driven insights and integrates with other Microsoft products.",
+        "Looker Studio (Google): A free, cloud-based option that is highly extensible with other Google services.",
+        "Zoho Analytics: A versatile platform that also offers accessibility for smaller teams.",
+        "Open-Source Tools: Tools that are often free and provide high levels of customization for developers.",
+        "Apache Superset: A powerful, open-source BI tool built at Airbnb that requires some infrastructure.",
+        "Rographs: An open-source tool focused on design and teaching, built on the D3JS library for vector graphics.",
+        "Plotly: A developer-focused option known for advanced customizations."
+      ],
+      "formulas": [],
+      "diagrams": [],
+      "unclear": [],
+      "page": 14,
+      "method": "vision"
+    },
+    {
+      "topic": "Selection and Objectives of Data Visualization Tools",
+      "text": "Specialized and niche tools:\nFor large datasets: Tools like Gigasheet allow users to open and visualize huge CSV files without technical challenges.\nFor marketing: Funnel is a platform for marketing data that can blend data from different sources.\nFor design/prototyping: Tools like VisualizeAI use AI to quickly generate visualizations from sketches or images.\nHow to choose a visualization tool\nConsider complexity: Decide if a basic template is sufficient or if you need the ability to create complex, custom, or interactive visualizations.\nEvaluate your data: Choose a tool that can handle the size and type of your data and is capable of the specific charts or graphs you need.\nAssess ease of use: Some tools have user-friendly interfaces suitable for non-technical users, while others are designed for developers.\nConsider cost and support: Free tools are a good starting point, but paid versions often offer better support, features, and value.\nCheck integration capabilities: Look for tools that can seamlessly connect to your existing data sources and other applications.\n1. Introduction\nData Visualization Tools are software or libraries that help create graphs, charts, dashboards, and interactive visualizations to represent data effectively.\nThey make complex data understandable, interactive, and visually appealing, supporting data exploration and decision-making.\n2. Objectives of Using Visualization Tools\nObjective Description\nSimplify Data Interpretation Convert raw data into easy-to-understand visuals.\nEnhance Communication Share insights clearly with different audiences.\nSupport Exploratory Data Analysis Identify patterns, trends, and outliers.\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Data Visualization Tools: software or libraries that help create graphs, charts, dashboards, and interactive visualizations to represent data effectively.",
+        "Gigasheet: Tool used to open and visualize huge CSV files without technical challenges.",
+        "Funnel: A platform for marketing data that can blend data from different sources.",
+        "VisualizeAI: Tools that use AI to quickly generate visualizations from sketches or images."
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Objectives of Using Visualization Tools",
+          "type": "table",
+          "steps": [
+            "Simplify Data Interpretation: Convert raw data into easy-to-understand visuals.",
+            "Enhance Communication: Share insights clearly with different audiences.",
+            "Support Exploratory Data Analysis: Identify patterns, trends, and outliers."
+          ],
+          "description": "A table outlining three primary objectives for utilizing data visualization tools alongside descriptions of how they meet those objectives."
+        }
+      ],
+      "unclear": [],
+      "page": 15,
+      "method": "vision"
+    },
+    {
+      "topic": "Objectives and Categories of Visualization Tools",
+      "text": "Objective Description (EDA) Facilitate Decision-Making: Enable evidence-based actions using dashboards and reports. Increase Efficiency: Automate chart generation and data updates. (Mukhiya & Ahmed, 2020; Sharma, 2023) 3. Categories of Visualization Tools. A. Programming-Based Visualization Tools: Used mainly by data scientists and analysts for customizable and automated visualizations. Tool/ Library Language Features & Uses. Matplotlib Python: Foundation library for static, publication-quality charts. Supports line, bar, scatter, and pie charts. Seaborn Python: Built on Matplotlib; simplifies statistical plots (heatmaps, violin plots, pair plots). Plotly Python, R, JS: Creates interactive and web-based visuals. Ideal for dashboards and 3D visualizations. Altair Python: Declarative library emphasizing clarity and minimal code. Excellent for EDA. Bokeh Python: Enables real-time streaming and web-based interactive plots. ggplot2 R: Grammar of graphics-based tool for high-quality, layered data visualizations. D3.js JavaScript: Highly customizable, web-based visualizations; used in interactive dashboards. (Mukhiya & Ahmed, 2020; Sharma, 2023) B. GUI-Based (No-Code/Low-Code) Visualization Tools: Ideal for business users and analysts who prefer drag-and-drop interfaces. Tool Key Features Best For. Tableau: Interactive dashboards, storytelling features, strong data blending, real-time analytics. Business intelligence, dashboarding. Microsoft Power BI: Integrates with Excel and Azure, supports data modeling and sharing dashboards. Enterprise reporting and analytics. Google Data Studio (Looker Studio): Cloud-based, easy to integrate with Google Sheets and BigQuery. Marketing and web analytics. Qlik Sense: Associative data model, self-service. Enterprise analytics. studocu Scan to open on Studocu. Downloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "EDA: Exploratory Data Analysis, often supported by visualization to discover patterns.",
+        "Programming-Based Visualization Tools: Libraries used by data scientists to create highly customizable and automated charts through code.",
+        "GUI-Based (No-Code/Low-Code) Visualization Tools: Software that allows users to create visualizations through graphical interfaces and drag-and-drop actions."
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Programming-Based Visualization Tools Comparison",
+          "type": "table",
+          "steps": [
+            "Matplotlib: Language is Python. Best for static, publication-quality charts.",
+            "Seaborn: Language is Python. Simplifies statistical plots like heatmaps and violin plots.",
+            "Plotly: Languages include Python, R, JS. Ideal for interactive and 3D visuals.",
+            "Altair: Language is Python. Declarative library focused on clarity and EDA.",
+            "Bokeh: Language is Python. Specialized in real-time streaming and interactive web plots.",
+            "ggplot2: Language is R. Uses a grammar of graphics for high-quality layered data.",
+            "D3.js: Language is JavaScript. Highly customizable for interactive dashboards."
+          ],
+          "description": "A comparative table of coding-based tools for data visualization, categorized by programming language and core functionality."
+        },
+        {
+          "title": "GUI-Based (No-Code/Low-Code) Visualization Tools Comparison",
+          "type": "table",
+          "steps": [
+            "Tableau: Features storytelling and real-time analytics. Best for BI.",
+            "Microsoft Power BI: Integrates with Excel and Azure. Best for enterprise reporting.",
+            "Google Data Studio: Cloud-based and integrates with BigQuery. Best for marketing analytics.",
+            "Qlik Sense: Uses an associative data model. Best for self-service enterprise analytics."
+          ],
+          "description": "A comparative table of user interface-driven tools, highlighting key features and primary business use cases."
+        }
+      ],
+      "unclear": [],
+      "page": 16,
+      "method": "vision"
+    },
+    {
+      "topic": "Data Visualization Tools and Selection Criteria",
+      "text": "Tool Key Features Best For\nvisualization, AI-driven insights.\nExcel Charts, pivot charts, conditional formatting. Simple data visualization and reporting.\n(Sharma, 2023; Schwabish, 2021)\n\nC. Specialized & Emerging Visualization Platforms\nTool Unique Capabilities\nGephi Network and graph visualization (e.g., social networks).\nFlourish Web-based interactive storytelling visuals for journalists and educators.\nRAWGraphs Open-source tool for creating vector graphics from tabular data.\nKibana Real-time data visualization for logs and system monitoring.\nGrafana Time-series visualization for IoT, DevOps, and server data.\n(Schwabish, 2021)\n\n4. Key Selection Criteria for Visualization Tools\nCriteria Explanation\nPurpose & Audience Technical analysis vs. business reporting determines tool choice.\nData Size & Source Large or streaming data may need tools like Power BI, Tableau, or Bokeh.\nInteractivity Needs For static visuals -> Matplotlib/Seaborn; for interactivity -> Plotly/Tableau.\nEase of Use GUI tools are user-friendly; coding tools offer more customization.\nIntegration & Automation Ability to connect to databases, APIs, and automate workflows.\nCost & Licensing Open-source (Matplotlib, Seaborn) vs. paid tools (Tableau, Power BI).\n(Mukhiya & Ahmed, 2020; Sharma, 2023)\n\n5. Comparative Overview\nTool Type Examples Skill Level Output Type Interactivity\nCoding-Based Matplotlib, Seaborn, Plotly, ggplot2 Moderate–High Highly customizable High (Plotly, Bokeh)\n\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Gephi: Network and graph visualization (e.g., social networks).",
+        "Flourish: Web-based interactive storytelling visuals for journalists and educators.",
+        "RAWGraphs: Open-source tool for creating vector graphics from tabular data.",
+        "Kibana: Real-time data visualization for logs and system monitoring.",
+        "Grafana: Time-series visualization for IoT, DevOps, and server data."
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Specialized & Emerging Visualization Platforms",
+          "type": "table",
+          "steps": [
+            "Gephi -> Network and graph visualization",
+            "Flourish -> Web-based interactive storytelling",
+            "RAWGraphs -> Vector graphics from tabular data",
+            "Kibana -> Real-time logs and system monitoring",
+            "Grafana -> Time-series visualization for IoT/DevOps"
+          ],
+          "description": "A table categorizing various specialized data visualization tools by their specific use cases and capabilities."
+        },
+        {
+          "title": "Key Selection Criteria for Visualization Tools",
+          "type": "table",
+          "steps": [
+            "Purpose & Audience -> Technical analysis vs. business reporting",
+            "Data Size & Source -> Scalability for large/streaming data",
+            "Interactivity Needs -> Static vs. interactive visual choice",
+            "Ease of Use -> GUI vs. coding customization",
+            "Integration & Automation -> Database and API connectivity",
+            "Cost & Licensing -> Open-source vs. paid options"
+          ],
+          "description": "A framework for choosing the right visualization tool based on user needs, data complexity, and budget."
+        },
+        {
+          "title": "Comparative Overview of Visualization Tools",
+          "type": "table",
+          "steps": [
+            "Coding-Based -> Examples: Matplotlib, Seaborn, Plotly, ggplot2",
+            "Coding-Based -> Skill Level: Moderate–High",
+            "Coding-Based -> Output: Highly customizable",
+            "Coding-Based -> Interactivity: High (Plotly, Bokeh)"
+          ],
+          "description": "A comparison table focusing on coding-based visualization tools, highlighting their requirements and output flexibility."
+        }
+      ],
+      "unclear": [
+        "The tool name in the first row of the first table (associated with 'visualization, AI-driven insights') is missing/cut off."
+      ],
+      "page": 17,
+      "method": "vision"
+    },
+    {
+      "topic": "Data Visualization Tools and Widgets",
+      "text": "Tool Type Examples Skill Level Output Type Interactivity\nGUI-Based Tableau, Power BI, Looker Low–Moderate Dashboards, Reports Very High\nWeb-Based D3.js, Flourish, RAWGraphs Moderate Web visuals High\nSpecialized Gephi, Grafana, Kibana High Network or Time-series Medium–Hig\n\nWhat Is a Widget?\nA widget is a small, interactive element in a software or dashboard interface that helps users view, explore, or control data.\nThink of widgets as the building blocks of interactive data applications or dashboards.\n\nIn Data Visualization & Exploration\nWidgets help you:\n● Interact with data (filter, select, zoom, sort)\n● Visualize data dynamically (see how graphs change with user input)\n● Make dashboards interactive and user-friendly\n\nCommon Data Visualization Widgets\nWidget Type Purpose Example Use\nDropdown / Select Box Choose an item or category Select a region or year\nSlider Adjust numeric or time range Select sales range or year range\nButton Trigger an action Refresh chart or reset filters\nCheckbox / Toggle Turn options on/off Show or hide data series\nChart Widget Display visualized data Line chart, bar chart, pie chart\nMap Widget Visualize data geographically Population density by state\nTable Widget Show raw data in rows and columns Customer or sales data table\nSearch Box Find data quickly Search for product name\nDate Picker Select a specific date or period Filter data by date range\n\nExample (Python Streamlit)\nimport streamlit as st\n\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "widget: a small, interactive element in a software or dashboard interface that helps users view, explore, or control data."
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Data Visualization Tool Types Comparison",
+          "type": "table",
+          "steps": [
+            "1. GUI-Based -> Examples: Tableau, Power BI, Looker | Skill: Low-Moderate | Output: Dashboards, Reports | Interactivity: Very High",
+            "2. Web-Based -> Examples: D3.js, Flourish, RAWGraphs | Skill: Moderate | Output: Web visuals | Interactivity: High",
+            "3. Specialized -> Examples: Gephi, Grafana, Kibana | Skill: High | Output: Network or Time-series | Interactivity: Medium-High"
+          ],
+          "description": "A table comparing different categories of data visualization tools based on examples, required skill level, output type, and interactivity levels."
+        },
+        {
+          "title": "Common Data Visualization Widgets",
+          "type": "table",
+          "steps": [
+            "1. Dropdown / Select Box -> Choose category -> e.g., Select region",
+            "2. Slider -> Adjust numeric/time range -> e.g., Select sales range",
+            "3. Button -> Trigger action -> e.g., Refresh chart",
+            "4. Checkbox / Toggle -> Turn options on/off -> e.g., Show/hide data",
+            "5. Chart Widget -> Display visualized data -> e.g., Bar chart",
+            "6. Map Widget -> Visualize data geographically -> e.g., Population density",
+            "7. Table Widget -> Show raw data in rows/columns -> e.g., Sales table",
+            "8. Search Box -> Find data quickly -> e.g., Search product name",
+            "9. Date Picker -> Select date/period -> e.g., Filter by date range"
+          ],
+          "description": "A comprehensive table listing various widget types used in data visualization, their specific purposes, and practical examples of their use."
+        }
+      ],
+      "unclear": [],
+      "page": 18,
+      "method": "vision"
+    },
+    {
+      "topic": "Visualization Widgets and Data Mapping",
+      "text": "import pandas as pd\nimport matplotlib.pyplot as plt\n\n# Example data\ndata = pd.DataFrame({\n'Year': [2020, 2021, 2022, 2023],\n'Sales': [120, 150, 180, 210]\n})\n\n# Widgets\nyear = st.slider(\"Select Year\", 2020, 2023, 2021)\n\n# Visualization\nst.line_chart(data[data[\"Year\"] <= year].set_index(\"Year\"))\n\nThe slider is a widget\nThe line_chart is a visualization widget\n\nPurpose of Visualization Widgets\n- Make data interactive\n- Help users explore patterns and insights\n- Simplify decision-making\n- Create engaging dashboards\n\nWhat Is Mapping?\nMapping means linking data to geographical locations so that information can be shown on a map instead of in tables or charts.\nIn short:\nMapping = Visualizing data geographically.\n\nPurpose of Mapping in Data Visualization\nMapping helps you:\n- See where things happen (location-based insights)\n- Identify patterns, clusters, and trends across areas\n- Compare data by region, state, city, or coordinates\n\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Mapping: linking data to geographical locations so that information can be shown on a map instead of in tables or charts.",
+        "Widget: A user interface control element, such as a slider, used to provide interactivity.",
+        "Visualization widget: A component like a line chart that visually represents data and can change based on user input."
+      ],
+      "formulas": [
+        "Mapping = Visualizing data geographically (Conceptual definition expressing the core of mapping)"
+      ],
+      "diagrams": [],
+      "unclear": [],
+      "page": 19,
+      "method": "vision"
+    },
+    {
+      "topic": "Common Examples of Mapping",
+      "text": "Common Examples of Mapping\nType of Map | Description | Example Use\nChoropleth Map | Colors regions based on data values | Population density by state\nHeat Map | Shows intensity using color gradients | COVID-19 cases per district\nPoint (Marker) Map | Plots data points by coordinates | Locations of hospitals or schools\nBubble Map | Circles sized by data values | City population sizes\nFlow Map | Shows movement between places | Migration or trade routes\n\nMapping Tools & Widgets\nTool | Feature\nPower BI / Tableau | Built-in map visualizations\nPython (Plotly, Folium, GeoPandas) | Custom mapping using data and coordinates\nStreamlit / Dash | Interactive map widgets\nGoogle Maps API | Real-time map embedding and data layers\n\nExample (Python with Folium)\nimport folium\n\n# Create a map centered on India\nm = folium.Map(location=[20.5937, 78.9629], zoom_start=5)\n\n# Add a marker\nfolium.Marker([28.6139, 77.2090], popup=\"New Delhi\").add_to(m)\n\n# Display map\nm\n\nThis code creates an interactive map widget with a marker on New Delhi.\n\nWhy Mapping Matters\n- Helps visualize spatial data\n- Aids decision-making (like where to open new stores or deliver services)\n- Makes reports and dashboards more insightful and intuitive\n\nWhat Is Geographic Data?",
+      "definitions": [
+        "Choropleth Map: Colors regions based on data values",
+        "Heat Map: Shows intensity using color gradients",
+        "Point (Marker) Map: Plots data points by coordinates",
+        "Bubble Map: Circles sized by data values",
+        "Flow Map: Shows movement between places"
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Type of Map Table",
+          "type": "table",
+          "steps": [
+            "1. Choropleth Map -> Colors regions based on data values -> Population density by state",
+            "2. Heat Map -> Shows intensity using color gradients -> COVID-19 cases per district",
+            "3. Point (Marker) Map -> Plots data points by coordinates -> Locations of hospitals or schools",
+            "4. Bubble Map -> Circles sized by data values -> City population sizes",
+            "5. Flow Map -> Shows movement between places -> Migration or trade routes"
+          ],
+          "description": "A table outlining different types of maps, their descriptions, and their example uses."
+        },
+        {
+          "title": "Mapping Tools & Widgets Table",
+          "type": "table",
+          "steps": [
+            "1. Power BI / Tableau -> Built-in map visualizations",
+            "2. Python (Plotly, Folium, GeoPandas) -> Custom mapping using data and coordinates",
+            "3. Streamlit / Dash -> Interactive map widgets",
+            "4. Google Maps API -> Real-time map embedding and data layers"
+          ],
+          "description": "A table showing various mapping tools and their features."
+        }
+      ],
+      "unclear": [],
+      "page": 20,
+      "method": "vision"
+    },
+    {
+      "topic": "Geographic Data",
+      "text": "Geographic data (also called spatial data or geospatial data) refers to information that describes locations on Earth. It connects data values to places, such as countries, cities, or coordinates.\n\nIn simple terms:\nGeographic data = data that tells you where something is.\n\nTwo Main Types of Geographic Data\nType: 1. Spatial (Location) Data | Description: Defines the position or shape of geographic features. | Example: Latitude, longitude, polygons, boundaries\nType: 2. Attribute Data | Description: Provides details or characteristics of those features. | Example: Population, rainfall, temperature, GDP\nTogether, they let you visualize what happens where.\n\nExamples of Geographic Data\nFeature | Spatial Data Example | Attribute Example\nCity | (28.6139 N, 77.2090 E) | \"New Delhi\"\nRiver | Line from start to end coordinates | Length = 2525 km\nState | Polygon boundary | Literacy rate = 81%\nCountry | Polygon shape | GDP = $3 trillion\nEarthquake | (Lat, Long, Depth) | Magnitude = 6.2\n\nSources of Geographic Data\n- Satellite imagery (Google Earth, NASA, ISRO)\n- GPS data from devices\n- Census or survey data with location tags\n- Open Data portals (like data.gov.in)\n- GIS shapefiles (.shp, .geojson, .kml)",
+      "definitions": [
+        "Geographic data: Information that describes locations on Earth, connecting data values to places.",
+        "Spatial data: Data that defines the position or shape of geographic features.",
+        "Attribute data: Data that provides details or characteristics of geographic features."
+      ],
+      "formulas": [
+        "Geographic data = data that tells you where something is"
+      ],
+      "diagrams": [
+        {
+          "title": "Two Main Types of Geographic Data",
+          "type": "table",
+          "steps": [
+            "1. Spatial (Location) Data -> Defines position or shape -> Latitude, longitude, polygons",
+            "2. Attribute Data -> Provides details or characteristics -> Population, rainfall, GDP"
+          ],
+          "description": "A table comparing the two main types of geographic data, their descriptions, and examples."
+        },
+        {
+          "title": "Examples of Geographic Data",
+          "type": "table",
+          "steps": [
+            "1. City -> Spatial: (28.6139 N, 77.2090 E) -> Attribute: \"New Delhi\"",
+            "2. River -> Spatial: Line from coordinates -> Attribute: Length = 2525 km",
+            "3. State -> Spatial: Polygon boundary -> Attribute: Literacy rate = 81%",
+            "4. Country -> Spatial: Polygon shape -> Attribute: GDP = $3 trillion",
+            "5. Earthquake -> Spatial: (Lat, Long, Depth) -> Attribute: Magnitude = 6.2"
+          ],
+          "description": "A table illustrating different geographical features and their corresponding spatial and attribute data examples."
+        }
+      ],
+      "unclear": [],
+      "page": 21,
+      "method": "vision"
+    },
+    {
+      "topic": "File Formats and Visualization Techniques for Geographic Data",
+      "text": "File Formats for Geographic Data\nFormat Use\n.shp Shapefile used in GIS software\n.geojson JSON format for maps on web\n.kml / .kmz Used by Google Earth\n.tif / .img Raster images (like satellite data)\n.csv Table with latitude and longitude columns\n\nHow Geographic Data Is Used in Visualization\nTechnique Purpose\nChoropleth Map Color regions by data (e.g., population density)\nHeat Map Show data intensity (e.g., crime hotspots)\nMarker Map Plot points of interest (e.g., hospitals, stores)\nBubble Map Display relative magnitudes using bubble size\n3D Maps Show elevation, pollution, or population visually\n\nExample (Python + Plotly)\nimport plotly.express as px\n\ndata = px.data.gapminder().query(\"year==2007\")\nfig = px.choropleth(\n    data,\n    locations=\"iso_alpha\",\n    color=\"lifeExp\",\n    hover_name=\"country\",\n    title=\"World Life Expectancy (2007)\"\n)\nfig.show()\n\nThis creates an interactive world map showing life expectancy by country.\n\nImportance of Geographic Data\n- Helps understand spatial patterns and relationships\n- Supports decision-making in planning, environment, health, transport, etc.\n- Used in GIS systems, dashboards, and AI models for location-based insights",
+      "definitions": [
+        "Choropleth Map: A visualization technique that colors regions by data such as population density",
+        "Heat Map: A visualization technique that shows data intensity such as crime hotspots",
+        "Marker Map: A visualization technique that plots points of interest like hospitals and stores",
+        "Bubble Map: A visualization technique that displays relative magnitudes using bubble size",
+        "3D Maps: A visualization technique that shows elevation, pollution, or population visually"
+      ],
+      "formulas": [],
+      "diagrams": [],
+      "unclear": [],
+      "page": 22,
+      "method": "vision"
+    },
+    {
+      "topic": "Time Series Visualization and Data",
+      "text": "What Is Time Series Visualization?\nTime Series Visualization is the process of displaying data that changes over time — to observe trends, patterns, and fluctuations.\nIn short:\nIt shows how something changes over time using graphs or charts.\n\nWhat Is Time Series Data?\nTime Series Data = data collected at regular time intervals (Examples: every day, month, or year)\n\nExample | Time | Value\nTemperature data | Jan, Feb, Mar... | 28°C, 30°C, 31°C\nStock prices | 1 PM, 2 PM, 3 PM | ₹120, ₹124, ₹119\nWebsite traffic | Daily | 10K, 12K, 9K users\nRainfall data | Yearly | 900 mm, 850 mm\n\nCommon Time Series Visualizations\nChart Type | Description | Example Use\nLine Chart | Shows continuous change over time | Stock prices, sales trend\nArea Chart | Like a line chart but filled below the curve | Temperature or rainfall volume\nBar Chart (Time-based) | Shows discrete values for each time | Monthly sales\nScatter Plot | Shows time-based relationships | Compare rainfall vs. yield\nHeat Map (Time × Value) | Shows intensity over time (color-coded) | Website traffic by hour/day\n\nWhy We Use Time Series Visualization\n• Detect trends (upward/downward movement)\n• Spot seasonal patterns (e.g., sales increase in December)\n• Identify anomalies (e.g., sudden drops)",
+      "definitions": [
+        "Time Series Visualization: the process of displaying data that changes over time to observe trends, patterns, and fluctuations.",
+        "Time Series Data: data collected at regular time intervals"
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Time Series Data and Common Visualizations Table",
+          "type": "table",
+          "steps": [
+            "1. Temperature data - Jan, Feb, Mar... - 28°C, 30°C, 31°C",
+            "2. Stock prices - 1 PM, 2 PM, 3 PM - ₹120, ₹124, ₹119",
+            "3. Website traffic - Daily - 10K, 12K, 9K users",
+            "4. Rainfall data - Yearly - 900 mm, 850 mm"
+          ],
+          "description": "Tables showing examples of time series data and different chart types with their descriptions and use cases."
+        }
+      ],
+      "unclear": [],
+      "page": 23,
+      "method": "vision"
+    },
+    {
+      "topic": "Tools for Time Series Visualization",
+      "text": "Forecast future behavior using past data\nTools for Time Series Visualization\nTool: Usage\nPython (Matplotlib, Seaborn, Plotly): For coding and analysis\nExcel / Google Sheets: Simple time-based charts\nPower BI / Tableau: Interactive dashboards\nStreamlit / Dash: Interactive web apps\nExample (Python + Matplotlib)\nimport matplotlib.pyplot as plt\nimport pandas as pd\n# Sample data\ndata = {\n  'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],\n  'Sales': [120, 150, 180, 220, 210, 250]\n}\ndf = pd.DataFrame(data)\n# Plot\nplt.plot(df['Month'], df['Sales'], marker='o')\nplt.title('Monthly Sales Trend')\nplt.xlabel('Month')\nplt.ylabel('Sales')\nplt.grid(True)\nplt.show()\nThis line chart shows sales growth over six months.\nAdvanced Visualizations\nType: Example\nMultiple line plots: Compare multiple products or regions\nMoving averages: Smooth out fluctuations\nForecasting plots: Predict future values (using ARIMA, Prophet, etc.)\nInteractive time sliders: Explore data across time dynamically\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Tools for Time Series Visualization",
+          "type": "table",
+          "steps": [],
+          "description": "A table comparing different tools used for time series visualization and their respective usage."
+        },
+        {
+          "title": "Advanced Visualizations",
+          "type": "table",
+          "steps": [],
+          "description": "A table showing advanced visualization types and their examples."
+        }
+      ],
+      "unclear": [],
+      "page": 24,
+      "method": "vision"
+    },
+    {
+      "topic": "What Is Correlation?",
+      "text": "What Is Correlation?\nCorrelation means the relationship between two or more variables — how strongly they move together (or in opposite directions).\nIn simple terms:\nCorrelation shows whether one thing changes when another thing changes.\n\nTypes of Correlation\nType | Meaning | Example | Correlation Value (r)\nPositive Correlation | Both increase or decrease together | Height ↑ -> Weight ↑ | +1.0 -> perfect positive\nNegative Correlation | One increases, the other decreases | Speed ↑ -> Travel time ↓ | -1.0 -> perfect negative\nNo Correlation | No relationship | Shoe size vs. IQ | 0 -> no relationship\n\nCorrelation Coefficient (r)\nIt's a numerical measure of how strong the relationship is.\n-1 <= r <= +1\n\nr Value | Strength of Relationship\n0.9 to 1.0 or -0.9 to -1.0 | Very strong\n0.7 to 0.9 or -0.7 to -0.9 | Strong\n0.4 to 0.7 or -0.4 to -0.7 | Moderate\n0.1 to 0.4 or -0.1 to -0.4 | Weak\n0 | No correlation\n\nWhy Correlation Matters in Data Exploration\n• Helps identify relationships between variables\n• Supports feature selection in machine learning\n• Reveals patterns and dependencies\n\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Correlation: The relationship between two or more variables — how strongly they move together or in opposite directions.",
+        "Correlation Coefficient (r): A numerical measure of how strong the relationship is."
+      ],
+      "formulas": [
+        "-1 <= r <= +1: The range of values for the correlation coefficient r."
+      ],
+      "diagrams": [
+        {
+          "title": "Types of Correlation Table",
+          "type": "table",
+          "steps": [
+            "1. Positive Correlation: Both increase or decrease together (+1.0 -> perfect positive)",
+            "2. Negative Correlation: One increases, the other decreases (-1.0 -> perfect negative)",
+            "3. No Correlation: No relationship (0 -> no relationship)"
+          ],
+          "description": "A table outlining types of correlation, their meanings, examples, and associated numerical values."
+        },
+        {
+          "title": "Correlation Coefficient Strength Table",
+          "type": "table",
+          "steps": [
+            "1. 0.9 to 1.0 or -0.9 to -1.0 -> Very strong",
+            "2. 0.7 to 0.9 or -0.7 to -0.9 -> Strong",
+            "3. 0.4 to 0.7 or -0.4 to -0.7 -> Moderate",
+            "4. 0.1 to 0.4 or -0.1 to -0.4 -> Weak",
+            "5. 0 -> No correlation"
+          ],
+          "description": "A table mapping ranges of the r value to the strength of the relationship."
+        }
+      ],
+      "unclear": [],
+      "page": 25,
+      "method": "vision"
+    },
+    {
+      "topic": "Visualizing Correlations",
+      "text": "Helps in predictive analysis\nVisualizing Correlations\nVisualization Type Purpose Example Use\nScatter Plot: Show relationship between two variables, Height vs. Weight\nCorrelation Heatmap: Show correlation between many variables, Sales, Profit, Age, etc.\nPair Plot: Multiple scatter plots to show all relationships, In datasets with many columns\nExample 1: Scatter Plot (Python)\nimport matplotlib.pyplot as plt\nheight = [150, 155, 160, 165, 170, 175, 180]\nweight = [50, 54, 58, 63, 68, 73, 78]\nplt.scatter(height, weight)\nplt.title('Height vs Weight')\nplt.xlabel('Height (cm)')\nplt.ylabel('Weight (kg)')\nplt.grid(True)\nplt.show()\nA positive linear relationship will appear (as height increases, weight increases).\nExample 2: Correlation Heatmap\nimport seaborn as sns\nimport pandas as pd\ndata = pd.DataFrame({\n    'Age': [23, 25, 31, 35, 45],\n    'Income': [25000, 27000, 35000, 40000, 50000],\n    'Experience': [1, 2, 5, 7, 10]\n})\ncorr = data.corr()\nsns.heatmap(corr, annot=True, cmap='coolwarm')\nThe heatmap shows how strongly each pair of variables is related.",
+      "definitions": [
+        "Scatter Plot: A visualization type used to show the relationship between two variables",
+        "Correlation Heatmap: A visualization type used to show correlation between many variables",
+        "Pair Plot: Multiple scatter plots used to show all relationships in datasets with many columns"
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Visualization Types, Purposes, and Example Uses",
+          "type": "table",
+          "steps": [],
+          "description": "A table comparing Scatter Plot, Correlation Heatmap, and Pair Plot by their purposes and example uses."
+        }
+      ],
+      "unclear": [],
+      "page": 26,
+      "method": "vision"
+    },
+    {
+      "topic": "Interpretation Tips, Summary, and What Is a Scatterplot?",
+      "text": "Interpretation Tips\n• r ≈ +1 → Strong positive link\n• r ≈ -1 → Strong negative link\n• r ≈ 0 → No linear relationship\n• Correlation ≠ Causation → Just because two things move together doesn't mean one causes the other!\n\nSummary\nConcept Meaning\nCorrelation Relationship between variables\nVisualization Scatter plots, heatmaps, pair plots\nImportance Detects patterns, supports prediction, helps data exploration\nKey rule Correlation shows association, not cause\n\nWhat Is a Scatterplot?\nA scatterplot (or scatter chart) is a graph that shows the relationship between two numerical variables using dots (points).\nEach dot represents one observation (data point), with:\n• The x-axis = one variable\n• The y-axis = another variable\nIn short:\nScatterplots show how one variable changes with respect to another.\n\nExample",
+      "definitions": [
+        "Scatterplot: a graph that shows the relationship between two numerical variables using dots"
+      ],
+      "formulas": [
+        "r ≈ +1: Strong positive link",
+        "r ≈ -1: Strong negative link",
+        "r ≈ 0: No linear relationship"
+      ],
+      "diagrams": [
+        {
+          "title": "Summary Table",
+          "type": "table",
+          "steps": [
+            "1. Correlation -> Relationship between variables",
+            "2. Visualization -> Scatter plots, heatmaps, pair plots",
+            "3. Importance -> Detects patterns, supports prediction, helps data exploration",
+            "4. Key rule -> Correlation shows association, not cause"
+          ],
+          "description": "A summary table mapping key statistical concepts to their meanings."
+        }
+      ],
+      "unclear": [],
+      "page": 27,
+      "method": "vision"
+    },
+    {
+      "topic": "Scatterplots",
+      "text": "Height (cm) | Weight (kg)\n150 | 50\n160 | 56\n170 | 65\n180 | 74\nWhen you plot this:\n• X-axis -> Height\n• Y-axis -> Weight\nYou'll see that as height increases, weight also increases -> positive correlation.\n\nUses of Scatterplots\n• To find relationships (correlations) between two variables\n• To detect outliers (points far from others)\n• To identify trends (linear, curved, or no pattern)\n• To visualize clustering or group patterns\n\nTypes of Relationships in Scatterplots\nType | Pattern on the Plot | Meaning\nPositive Correlation | Dots rise from left -> right | As X increases, Y increases\nNegative Correlation | Dots fall from left -> right | As X increases, Y decreases\nNo Correlation | Dots scattered randomly | No visible relationship\n\nScatterplot Example (Python)\nimport matplotlib.pyplot as plt\n\n# Sample data\nx = [1, 2, 3, 4, 5, 6, 7]\ny = [2, 4, 5, 4, 6, 7, 8]\n\nplt.scatter(x, y, color='blue')\nplt.title('Simple Scatterplot')\nplt.xlabel('X Variable')\nplt.ylabel('Y Variable')",
+      "definitions": [
+        "Positive Correlation: As X increases, Y increases",
+        "Negative Correlation: As X increases, Y decreases",
+        "No Correlation: No visible relationship, dots scattered randomly"
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Types of Relationships in Scatterplots",
+          "type": "table",
+          "steps": [
+            "1. Positive Correlation -> Dots rise from left to right -> As X increases, Y increases",
+            "2. Negative Correlation -> Dots fall from left to right -> As X increases, Y decreases",
+            "3. No Correlation -> Dots scattered randomly -> No visible relationship"
+          ],
+          "description": "A table showing three main types of correlations in scatterplots, their visual patterns, and their meanings."
+        }
+      ],
+      "unclear": [],
+      "page": 28,
+      "method": "vision"
+    },
+    {
+      "topic": "Scatterplots in Data Visualization",
+      "text": "plt.grid(True)\nplt.show()\n\nThis will produce a scatterplot showing how Y changes with X.\n\nScatterplot with Categories\n\nYou can color the points based on a category to visualize groups:\n\nimport seaborn as sns\nimport pandas as pd\n\ndata = sns.load_dataset('iris')\nsns.scatterplot(x='sepal_length', y='sepal_width', hue='species', data=data)\n\nEach flower species gets a different color - helping to spot patterns or clusters.\n\nInterpreting Scatterplots\n\nObservation | What It Means\nPoints close to a straight line | Strong correlation\nPoints widely spread | Weak correlation\nRandom pattern | No correlation\nOutlier points | Anomalies or data errors\n\nAdvantages\n\nEasy to understand\nGood for detecting patterns or outliers\nUseful for correlation analysis\nWorks well with large datasets\n\nLimitations\n\nShows only two variables at a time\nDoesn't prove causation\nCan be cluttered with too many points",
+      "definitions": [],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Interpreting Scatterplots",
+          "type": "table",
+          "steps": [
+            "Observation: Points close to a straight line -> What It Means: Strong correlation",
+            "Observation: Points widely spread -> What It Means: Weak correlation",
+            "Observation: Random pattern -> What It Means: No correlation",
+            "Observation: Outlier points -> What It Means: Anomalies or data errors"
+          ],
+          "description": "A table mapping visual observations in scatterplots to their underlying statistical meanings."
+        }
+      ],
+      "unclear": [],
+      "page": 29,
+      "method": "vision"
+    },
+    {
+      "topic": "Real-World Examples, Summary Table, and Trees in Data Visualization",
+      "text": "Real-World Examples\n\nDomain\nVariables Plotted\nEconomics: Income vs. Spending\nEducation: Study hours vs. Exam score\nHealthcare: Age vs. Blood pressure\nMarketing: Ad spend vs. Sales\nEnvironment: Temperature vs. Ice melt rate\n\nSummary Table\n\nAspect | Details\nPurpose | Show relationship between two numeric variables\nAxes | X = independent variable, Y = dependent variable\nShape | Points (dots) showing data pairs\nCommon Tools | Excel, Power BI, Python (Matplotlib, Seaborn), Tableau\nKey Output | Visual clue of correlation and outliers\n\nWhat Are Trees (in Data Visualization)?\n\nIn data visualization and computer science, a tree is a hierarchical structure used to show relationships that branch out from a root to multiple levels — like a family tree or an organization chart.\n\nIn short:\n\nA tree shows how data is organized from top to bottom — from one main item to many connected items.\n\nBasic Structure of a Tree\n\nPart | Description | Example (Family Tree)\nRoot | The starting node (top of the tree) | Grandparent\nBranch / Edge | Connection between nodes | Parent -> Child link\nNode | Each data point in the tree | Person in family\nLeaf | Node with no children | Grandchild\nDepth | Levels from root to leaves | Generations in family",
+      "definitions": [
+        "Tree: A hierarchical structure used in data visualization and computer science to show relationships that branch out from a root to multiple levels.",
+        "Root: The starting node (top of the tree).",
+        "Branch / Edge: Connection between nodes.",
+        "Node: Each data point in the tree.",
+        "Leaf: Node with no children.",
+        "Depth: Levels from root to leaves."
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Basic Structure of a Tree Table",
+          "type": "table",
+          "steps": [],
+          "description": "A table outlining the parts of a tree (Root, Branch/Edge, Node, Leaf, Depth) with their descriptions and an example using a family tree."
+        }
+      ],
+      "unclear": [],
+      "page": 30,
+      "method": "vision"
+    },
+    {
+      "topic": "Common Types of Trees in Data Visualization",
+      "text": "Common Types of Trees in Data Visualization\n\nType | Description | Use Case\nDecision Tree | Shows decisions and outcomes | Predictive modeling, classification\nTree Map | Uses nested rectangles to represent hierarchy | Space-efficient display of proportions\nOrganization Chart | Shows hierarchy in companies | Management structure\nSunburst Chart | Circular version of a tree | Hierarchical data visualization\nPhylogenetic Tree | Shows evolution relationships | Biology and genetics\n\nWhy Trees Are Important\n- Represent hierarchical or structured data\n- Make complex relationships easy to understand\n- Useful for decision-making and exploration\n- Common in machine learning, biology, and data dashboards\n\nExamples\n\n1. Decision Tree (Machine Learning Example)\n\nUsed for classification or prediction:\n\nfrom sklearn.tree import DecisionTreeClassifier, plot_tree\nimport matplotlib.pyplot as plt\n\n# Example data\nX = [[0, 0], [1, 1]]\ny = [0, 1]\n\n# Create tree\nclf = DecisionTreeClassifier().fit(X, y)\n\n# Visualize\nplot_tree(clf, filled=True)\nplt.show()\n\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Decision Tree: Shows decisions and outcomes, used for predictive modeling and classification",
+        "Tree Map: Uses nested rectangles to represent hierarchy, used for space-efficient display of proportions",
+        "Organization Chart: Shows hierarchy in companies, used for management structure",
+        "Sunburst Chart: Circular version of a tree, used for hierarchical data visualization",
+        "Phylogenetic Tree: Shows evolution relationships, used in biology and genetics"
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Common Types of Trees in Data Visualization",
+          "type": "table",
+          "steps": [
+            "1. Decision Tree -> Shows decisions and outcomes -> Predictive modeling, classification",
+            "2. Tree Map -> Uses nested rectangles to represent hierarchy -> Space-efficient display of proportions",
+            "3. Organization Chart -> Shows hierarchy in companies -> Management structure",
+            "4. Sunburst Chart -> Circular version of a tree -> Hierarchical data visualization",
+            "5. Phylogenetic Tree -> Shows evolution relationships -> Biology and genetics"
+          ],
+          "description": "A table comparing different types of trees in data visualization, their descriptions, and use cases."
+        }
+      ],
+      "unclear": [],
+      "page": 31,
+      "method": "vision"
+    },
+    {
+      "topic": "Tree Visualization in Real Life and Summary",
+      "text": "This creates a simple decision tree that shows how data is split to make predictions.\n\n2. Tree Map (Hierarchical Visualization Example)\nA tree map shows parts of a whole using rectangles:\nimport plotly.express as px\ndata = px.data.tips()\nfig = px.treemap(data, path=['day', 'time'], values='total_bill', title='Treemap Example')\nfig.show()\nEach rectangle's size represents total sales — and its grouping shows hierarchy (Day → Time).\n\n3. Sunburst Chart\nCircular representation of a tree hierarchy:\nfig = px.sunburst(data, path=['day', 'time'], values='total_bill', title='Sunburst Tree')\nfig.show()\nEach layer represents a deeper level of data hierarchy.\n\nTree Visualization in Real Life\nField | Use of Tree Visualization\nBusiness | Organizational structure\nData Science | Decision trees, random forests\nBiology | Evolutionary trees\nComputer Science | File system hierarchy\nFinance | Investment or risk decision mapping\n\nSummary\nConcept | Meaning\nTree | Hierarchical structure connecting data from root to branches\nUsed For | Decision paths, classification, relationships, hierarchies\nVisualization Types | Decision tree, tree map, sunburst, org chart\nTools | Python (Plotly, Matplotlib), Power BI, Tableau, Excel,",
+      "definitions": [
+        "Tree: Hierarchical structure connecting data from root to branches",
+        "Tree Map: Hierarchical visualization showing parts of a whole using rectangles where size represents values and grouping shows hierarchy",
+        "Sunburst Chart: Circular representation of a tree hierarchy where each layer represents a deeper level of data hierarchy"
+      ],
+      "formulas": [
+        "fig = px.treemap(data, path=['day', 'time'], values='total_bill', title='Treemap Example') - Python code using Plotly to create a treemap visualization",
+        "fig = px.sunburst(data, path=['day', 'time'], values='total_bill', title='Sunburst Tree') - Python code using Plotly to create a sunburst chart visualization"
+      ],
+      "diagrams": [
+        {
+          "title": "Tree Visualization in Real Life",
+          "type": "table",
+          "steps": [],
+          "description": "A table mapping different fields (Business, Data Science, Biology, Computer Science, Finance) to their respective uses of tree visualization."
+        },
+        {
+          "title": "Summary of Tree Visualization",
+          "type": "table",
+          "steps": [],
+          "description": "A summary table listing concepts (Tree, Used For, Visualization Types, Tools) alongside their meanings and practical applications."
+        }
+      ],
+      "unclear": [],
+      "page": 32,
+      "method": "vision"
+    },
+    {
+      "topic": "Hierarchies in Data Visualization",
+      "text": "Concept Meaning\nD3.js\nPurpose Simplify complex structured data into clear, branching visuals\nWhat Is a Hierarchy?\nA hierarchy is a structured arrangement of data where items are organized into levels, from the top (broad) to the bottom (detailed).\nIn simple words:\nHierarchy shows relationships between levels of data — \"from general to specific.\"\nExample of a Hierarchy\nExample 1: Organization Structure\nCEO\n- Manager 1\n  - Team Leader 1\n  - Team Leader 2\n- Manager 2\n  - Team Leader 3\n  - Team Leader 4\nHere:\n• CEO → Top level (root)\n• Managers → Middle level\n• Team Leaders → Lower level (leaves)\nHierarchies in Data Visualization\nHierarchies help us drill down or roll up data to see different levels of detail.\nDrill Down Example (Sales Data)\nRegion → Country → State → City → Store\nstudocu\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "hierarchy: a structured arrangement of data where items are organized into levels, from the top (broad) to the bottom (detailed)"
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Organization Structure Hierarchy",
+          "type": "diagram",
+          "steps": [
+            "1. CEO (Top level / root)",
+            "2. Branches to Manager 1 and Manager 2 (Middle level)",
+            "3. Manager 1 branches to Team Leader 1 and Team Leader 2 (Lower level / leaves)",
+            "4. Manager 2 branches to Team Leader 3 and Team Leader 4 (Lower level / leaves)"
+          ],
+          "description": "A tree diagram showing a company organizational structure with a CEO at the root, managers in the middle, and team leaders at the leaves."
+        }
+      ],
+      "unclear": [],
+      "page": 33,
+      "method": "vision"
+    },
+    {
+      "topic": "Common Hierarchical Visualizations",
+      "text": "Top level (Region) -> broad view\nLower levels (Store) -> more detailed view\n\nCommon Hierarchical Visualizations\n\nVisualization Type | Purpose | Example Use\nTree Diagram | Shows relationships clearly using branches | Family tree, org chart\nTree Map | Shows hierarchical data using nested rectangles | Sales by category -> subcategory\nSunburst Chart | Circular version of a tree | Visualize layers of data\nIndented Tree / List | Text or table-based hierarchy | Folder or file structure\nHierarchy Filter (in dashboards) | Interactive selection of levels | Choose country -> state -> city\n\nExample: Tree Map (Python + Plotly)\nimport plotly.express as px\n\ndata = px.data.tips()\nfig = px.treemap(\n  data,\n  path=['day', 'time'], # Hierarchical levels\n  values='total_bill',\n  title='Sales Hierarchy by Day and Time'\n)\nfig.show()\n\nThis shows how daily sales break down by time (Lunch/Dinner).\n\nExample: Sunburst Chart\nfig = px.sunburst(\n  data,\n  path=['day', 'time', 'sex'],\n  values='total_bill',\n  title='Hierarchical Sunburst Example'\n)\nfig.show()\n\nEach ring represents a level in the hierarchy, from outermost (general) to innermost (detailed).\n\nScan to open on Studocu\nDownloaded by Sowmiya M. A (sowmiyasowmiya920@gmail.com)",
+      "definitions": [
+        "Tree Diagram: Shows relationships clearly using branches",
+        "Tree Map: Shows hierarchical data using nested rectangles",
+        "Sunburst Chart: Circular version of a tree",
+        "Indented Tree / List: Text or table-based hierarchy",
+        "Hierarchy Filter: Interactive selection of levels in dashboards"
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Common Hierarchical Visualizations",
+          "type": "table",
+          "steps": [],
+          "description": "A table detailing different types of hierarchical visualizations, their purposes, and example uses."
+        }
+      ],
+      "unclear": [],
+      "page": 34,
+      "method": "vision"
+    },
+    {
+      "topic": "Why Hierarchies Matter in Data Exploration",
+      "text": "Why Hierarchies Matter in Data Exploration\n- Let you navigate from overview to detail\n- Show relationships and structure\n- Help in aggregation and grouping\n- Used in drill-down analysis in dashboards (Power BI, Tableau, etc.)\n- Make complex datasets easier to understand\n\nExamples of Hierarchies in Real Datasets\nDomain | Example Hierarchy\nGeography | Continent -> Country -> State -> City\nBusiness / Sales | Category -> Subcategory -> Product\nEducation | School -> Department -> Course -> Student\nOrganization | CEO -> Manager -> Employee\nWebsite Structure | Home -> Section -> Page -> Subpage\n\nSummary\nConcept | Explanation\nHierarchy | Multi-level structure showing \"from general to specific\"\nPurpose | Organize, group, and explore data efficiently\nCommon Visuals | Tree, Treemap, Sunburst, Org chart\nUsed In | Power BI, Tableau, Excel, Python (Plotly, Seaborn)\nBenefit | Helps drill down into details or roll up to summaries\n\nWhat Is a Network?\nA network is a collection of nodes (points) connected by links (edges) that show relationships or interactions between entities.\n\nIn simple words:\nA network shows how things are connected to each other.",
+      "definitions": [
+        "Hierarchy: Multi-level structure showing \"from general to specific\"",
+        "Network: A collection of nodes (points) connected by links (edges) that show relationships or interactions between entities"
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Examples of Hierarchies in Real Datasets",
+          "type": "table",
+          "steps": [],
+          "description": "A table mapping different domains (Geography, Business / Sales, Education, Organization, Website Structure) to their respective hierarchical examples."
+        },
+        {
+          "title": "Summary of Hierarchies",
+          "type": "table",
+          "steps": [],
+          "description": "A table summarizing key concepts of hierarchies, including their purpose, common visuals, where they are used, and benefits."
+        }
+      ],
+      "unclear": [],
+      "page": 35,
+      "method": "vision"
+    },
+    {
+      "topic": "Basic Components of a Network",
+      "text": "In data exploration and visualization, a network is a set of entities (nodes) connected by relationships (links or edges). This visualization technique, also known as graph visualization or link analysis, reveals patterns, clusters, and important connections within data that might be missed in traditional tables or charts. Networks are used across many fields, such as social sciences, biology, and computer science, to show how different elements interact with each other.\n\nBasic Components of a Network\nTerm | Meaning | Example\nNode (or Vertex) | The individual entity | Person, website, or city\nEdge (or Link) | The connection between nodes | Friendship, hyperlink, or road\nWeight | Strength or importance of connection | Number of messages, distance\nDirection | Shows if connection has direction | “A -> B” (A follows B)\nDegree | Number of connections per node | Popularity or centrality\n\nHow it's used\n- Social Network Analysis: Visualizing how people are connected through friendships, collaborations, or other relationships.\n- Biological Networks: Mapping relationships between genes, proteins, or organisms.\n- Computer Networks: Displaying devices (nodes) and their interconnections (edges) to monitor performance or detect security threats.\n- Bibliometrics: Analyzing citation or co-authorship patterns among academic papers.\n- Text Analysis: Revealing relationships between keywords or topics in a large body of text.\n\nBenefits\n- Reveals hidden patterns: Uncovers clusters, central figures, or other structural insights in data.\n- Simplifies complex data: Makes it easier to understand complex relationships beyond what a simple chart can show.\n- Interactive exploration: Allows users to drill down into specific nodes and links to inspect more detailed information.\n\nExamples of Networks in Real Life\nType | Nodes Represent | Edges Represent\nSocial Network | People or accounts | Friendships, follows\nCommunication | Devices or users | Messages, emails",
+      "definitions": [
+        "Node (or Vertex): The individual entity",
+        "Edge (or Link): The connection between nodes",
+        "Weight: Strength or importance of connection",
+        "Direction: Shows if connection has direction",
+        "Degree: Number of connections per node"
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Basic Components of a Network",
+          "type": "table",
+          "steps": [],
+          "description": "A table outlining the fundamental terms of a network including Node, Edge, Weight, Direction, and Degree, along with their meanings and examples."
+        },
+        {
+          "title": "Examples of Networks in Real Life",
+          "type": "table",
+          "steps": [],
+          "description": "A table showing what nodes and edges represent in different real-life network types such as Social Networks and Communication networks."
+        }
+      ],
+      "unclear": [],
+      "page": 36,
+      "method": "vision"
+    },
+    {
+      "topic": "Network Visualization and Tools",
+      "text": "Type Nodes Represent Edges Represent\nNetwork Transportation Network Cities or airports Routes, roads\nBiological Network Proteins or genes Interactions\nWeb Network Websites Hyperlinks between sites\n\nWhy Network Visualization Matters\n- Reveals relationships and structure between entities\n- Identifies key or influential nodes\n- Detects clusters or communities\n- Helps understand flow of information or resources\n- Makes complex connections visually clear\n\nNetwork Visualization Tools\nTool Purpose\nPython (NetworkX, Plotly, PyVis) For custom network analysis and visualization\nGephi Powerful interactive network visualization tool\nPower BI / Tableau Visual connectors for relationships\nCytoscape Used in biology and molecular data\nNeo4j Bloom For visualizing graph databases\n\nExample (Python + NetworkX)\nimport networkx as nx\nimport matplotlib.pyplot as plt\n\n# Create a simple social network\nG = nx.Graph()\n\n# Add nodes (people)\nG.add_nodes_from([\"Alice\", \"Bob\", \"Charlie\", \"Diana\"])\n\n# Add edges (connections)\nG.add_edges_from([\n(\"Alice\", \"Bob\"),\n",
+      "definitions": [
+        "Transportation Network: network where nodes represent cities or airports and edges represent routes or roads",
+        "Biological Network: network where nodes represent proteins or genes and edges represent interactions",
+        "Web Network: network where nodes represent websites and edges represent hyperlinks between sites"
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Types of Networks, Nodes, and Edges",
+          "type": "table",
+          "steps": [],
+          "description": "A table comparing different network types, what their nodes represent, and what their edges represent."
+        },
+        {
+          "title": "Network Visualization Tools and Purposes",
+          "type": "table",
+          "steps": [],
+          "description": "A table listing various tools used for network visualization alongside their specific purposes."
+        }
+      ],
+      "unclear": [],
+      "page": 37,
+      "method": "vision"
+    },
+    {
+      "topic": "Advanced Visualizations and Network Analysis",
+      "text": "(\"Bob\", \"Charlie\"),\n(\"Charlie\", \"Diana\"),\n(\"Alice\", \"Diana\")\n])\n\n# Draw network\nnx.draw(G, with_labels=True, node_color='lightblue', node_size=1500, font_size=10)\nplt.show()\n\nThis shows how four people are connected in a simple social network graph.\n\nAdvanced Visualizations\n\nVisualization Type | Use Case\nForce-directed graph | Shows network layout based on connection strength\nCircular network diagram | Nodes placed in a circle to see relationships\nHierarchical network | Displays parent-child structure\nClustered graph | Groups related nodes together\n\nWhat Networks Reveal\n\nInsight | Explanation\nCentrality | Which node is most connected or influential\nCommunities | Groups of tightly connected nodes\nPathways | Shortest routes between nodes\nBridges | Connections between different clusters\n\nApplications of Network Visualization\n\nField | Example\nSocial Media | Analyzing influencer networks (Twitter, Instagram)\nBusiness | Mapping customer-product relationships\nCybersecurity | Monitoring communication between devices\nTransportation | Analyzing flight routes or traffic flow",
+      "definitions": [
+        "Centrality: Which node is most connected or influential",
+        "Communities: Groups of tightly connected nodes",
+        "Pathways: Shortest routes between nodes",
+        "Bridges: Connections between different clusters"
+      ],
+      "formulas": [
+        "nx.draw(G, with_labels=True, node_color='lightblue', node_size=1500, font_size=10): NetworkX command to draw a graph with labels and styled nodes"
+      ],
+      "diagrams": [
+        {
+          "title": "Advanced Visualizations",
+          "type": "table",
+          "steps": [],
+          "description": "A table mapping different network visualization types (Force-directed graph, Circular network diagram, Hierarchical network, Clustered graph) to their specific use cases."
+        },
+        {
+          "title": "What Networks Reveal",
+          "type": "table",
+          "steps": [],
+          "description": "A table detailing insights gained from network analysis (Centrality, Communities, Pathways, Bridges) and their explanations."
+        },
+        {
+          "title": "Applications of Network Visualization",
+          "type": "table",
+          "steps": [],
+          "description": "A table listing fields (Social Media, Business, Cybersecurity, Transportation) and practical examples of applying network visualization to them."
+        }
+      ],
+      "unclear": [],
+      "page": 38,
+      "method": "vision"
+    },
+    {
+      "topic": "Network Analysis Concepts and Summary",
+      "text": "Field Example\nEducation: Collaboration between authors or researchers\nSummary\nConcept: Meaning\nNetwork: Collection of connected nodes and links\nPurpose: Show relationships, influence, and flow\nVisual Elements: Nodes, edges, direction, weight\nTools: NetworkX, Plotly, Gephi, Tableau\nBenefits: Reveals patterns, clusters, and key influencers",
+      "definitions": [
+        "Network: Collection of connected nodes and links",
+        "Purpose: Show relationships, influence, and flow",
+        "Visual Elements: Nodes, edges, direction, weight",
+        "Tools: NetworkX, Plotly, Gephi, Tableau",
+        "Benefits: Reveals patterns, clusters, and key influencers"
+      ],
+      "formulas": [],
+      "diagrams": [
+        {
+          "title": "Network Analysis Summary",
+          "type": "table",
+          "steps": [
+            "1. Network -> Collection of connected nodes and links",
+            "2. Purpose -> Show relationships, influence, and flow",
+            "3. Visual Elements -> Nodes, edges, direction, weight",
+            "4. Tools -> NetworkX, Plotly, Gephi, Tableau",
+            "5. Benefits -> Reveals patterns, clusters, and key influencers"
+          ],
+          "description": "A summary table outlining key concepts, meanings, elements, tools, and benefits of networks."
+        }
+      ],
+      "unclear": [],
+      "page": 39,
+      "method": "vision"
+    }
+  ]
+}
