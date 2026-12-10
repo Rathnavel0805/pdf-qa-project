@@ -9,6 +9,7 @@ from werkzeug.utils import secure_filename
 from openai import OpenAI
 from dotenv import load_dotenv
 
+from sqlalchemy import text
 from scanner import scan_file_bytes
 from models import db, User, Document
 from azure_storage import upload_bytes_to_azure, get_blob_text, blob_exists, delete_from_azure
@@ -44,8 +45,61 @@ def unauthorized():
         return jsonify({"error": "Session expired or unauthorized. Please log in again."}), 401
     return redirect(url_for("login"))
 
+def ensure_username_not_unique():
+    """Migrate existing users table so only email is unique and duplicate usernames are allowed."""
+    dialect = db.engine.dialect.name
+    if dialect == "sqlite":
+        row = db.session.execute(
+            text("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'")
+        ).fetchone()
+        ddl = (row[0] if row else "") or ""
+        idx_rows = db.session.execute(text("PRAGMA index_list('users')")).fetchall()
+        has_unique_username = bool(re.search(r"UNIQUE\s*\(\s*\"?username\"?\s*\)|username[^\n,]*UNIQUE", ddl, re.IGNORECASE))
+        if not has_unique_username:
+            for idx in idx_rows:
+                idx_name = idx[1]
+                is_unique = idx[2]
+                if is_unique:
+                    cols = [c[2] for c in db.session.execute(text(f"PRAGMA index_info('{idx_name}')")).fetchall()]
+                    if cols == ["username"]:
+                        has_unique_username = True
+                        break
+        if has_unique_username:
+            db.session.execute(text("PRAGMA foreign_keys=OFF"))
+            db.session.execute(text(
+                "CREATE TABLE users_new ("
+                "id INTEGER NOT NULL PRIMARY KEY, "
+                "username VARCHAR(80) NOT NULL, "
+                "email VARCHAR(120) NOT NULL UNIQUE, "
+                "password_hash VARCHAR(255) NOT NULL, "
+                "created_at DATETIME)"
+            ))
+            db.session.execute(text(
+                "INSERT INTO users_new (id, username, email, password_hash, created_at) "
+                "SELECT id, username, email, password_hash, created_at FROM users"
+            ))
+            db.session.execute(text("DROP TABLE users"))
+            db.session.execute(text("ALTER TABLE users_new RENAME TO users"))
+            db.session.execute(text("PRAGMA foreign_keys=ON"))
+            db.session.commit()
+    elif dialect == "postgresql":
+        constraints = db.session.execute(text(
+            "SELECT c.conname FROM pg_constraint c "
+            "JOIN pg_class t ON c.conrelid = t.oid "
+            "JOIN pg_attribute a ON a.attrelid = t.oid AND a.attnum = ANY(c.conkey) "
+            "WHERE t.relname = 'users' AND c.contype = 'u' AND a.attname = 'username'"
+        )).fetchall()
+        for (conname,) in constraints:
+            db.session.execute(text(f'ALTER TABLE users DROP CONSTRAINT IF EXISTS "{conname}"'))
+        db.session.commit()
+
+
 with app.app_context():
     db.create_all()
+    try:
+        ensure_username_not_unique()
+    except Exception as mig_err:
+        print(f"Schema check warning: {mig_err}")
 
 ALLOWED = {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".docx", ".txt", ".md"}
 
@@ -170,11 +224,11 @@ def register():
     error = None
     if request.method == "POST":
         username = request.form.get("username", "").strip()
-        email = request.form.get("email", "").strip()
+        email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
 
-        if User.query.filter((User.username == username) | (User.email == email)).first():
-            error = "Username or Email already registered."
+        if User.query.filter(db.func.lower(User.email) == email).first():
+            error = "Email already registered."
         else:
             new_user = User(username=username, email=email)
             new_user.set_password(password)
@@ -191,15 +245,23 @@ def login():
         return redirect(url_for("index"))
     error = None
     if request.method == "POST":
-        username = request.form.get("username", "").strip()
+        login_id = request.form.get("username", "").strip()
         password = request.form.get("password", "")
-        user = User.query.filter_by(username=username).first()
 
-        if user and user.check_password(password):
-            login_user(user)
+        user = User.query.filter(db.func.lower(User.email) == login_id.lower()).first()
+        matched_user = user if (user and user.check_password(password)) else None
+
+        if not matched_user:
+            for candidate in User.query.filter_by(username=login_id).all():
+                if candidate.check_password(password):
+                    matched_user = candidate
+                    break
+
+        if matched_user:
+            login_user(matched_user)
             return redirect(url_for("index"))
         else:
-            error = "Invalid username or password."
+            error = "Invalid email/username or password."
     return render_template("login.html", error=error)
 
 

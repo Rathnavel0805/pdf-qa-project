@@ -584,9 +584,14 @@
       display: none;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
       .app-layout {
         height: 100dvh;
+        width: 100%;
+      }
+      .main-viewport {
+        width: 100%;
+        min-width: 0;
       }
       .sidebar {
         position: fixed;
