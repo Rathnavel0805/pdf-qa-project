@@ -549,6 +549,35 @@
     }
     .pyq-modal label { font-size: 12.5px; color: var(--text-sub); display: block; margin-bottom: 4px; }
 
+    .scan-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 18px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .scan-banner.active { display: flex; }
+    .scan-banner.error {
+      background: rgba(239, 68, 68, 0.12);
+      border-bottom-color: #ef4444;
+      color: #ef4444;
+    }
+    .scan-spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
   </style>
 </head>
 <body>
@@ -606,6 +635,9 @@
 
         <div style="display: flex; gap: 8px; align-items: center;">
           <input type="file" id="hidden-file-input" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.docx,.txt,.md" onchange="handleFileSelection(event)" />
+          <button class="new-chat-btn" onclick="openHeaderUpload()" style="padding: 6px 12px; font-size: 12px;">
+            📤 Upload PDF
+          </button>
           <button class="new-chat-btn" onclick="openPyqModal()" style="padding: 6px 12px; font-size: 12px;">
             🔎 University PYQ Tutor
           </button>
@@ -614,6 +646,12 @@
           </button>
         </div>
       </header>
+
+      <!-- Live Scanning / Azure Sync Notification Banner -->
+      <div id="scan-banner" class="scan-banner">
+        <span class="scan-spinner" id="scan-spinner"></span>
+        <span id="scan-banner-text">Scanning document...</span>
+      </div>
 
       <!-- Chat Stream -->
       <div class="chat-scroll-area" id="chat-scroll">
@@ -778,11 +816,13 @@
       return div.innerHTML.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
     }
     
-    // Initialize Mermaid
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "default"
-    });
+    // Initialize Mermaid safely (in case CDN is slow or offline)
+    if (typeof mermaid !== "undefined") {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "default"
+      });
+    }
 
     function timeAgo(date) {
       const s = Math.floor((new Date() - new Date(date)) / 1000);
@@ -825,7 +865,9 @@
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("app-theme", next);
       updateThemeDisplay(next);
-      mermaid.initialize({ theme: next === "dark" ? "dark" : "default" });
+      if (typeof mermaid !== "undefined") {
+        mermaid.initialize({ theme: next === "dark" ? "dark" : "default" });
+      }
     }
 
     function updateThemeDisplay(theme) {
@@ -1131,39 +1173,72 @@
       activeConvId = null;
       currentSource = "";
       generalHistory = [];
-      document.getElementById("active-doc-badge").textContent = "General Chat";
-      document.getElementById("drawer-toggle-btn").style.display = "none";
+      const badgeEl = document.getElementById("active-doc-badge");
+      if (badgeEl) badgeEl.textContent = "General Chat";
+      const drawerBtn = document.getElementById("drawer-toggle-btn");
+      if (drawerBtn) drawerBtn.style.display = "none";
 
-      const folders = getStoredFolders();
-      const folderOptions = folders.map(f => `<option value="${f.id}">📁 ${escapeHtml(f.name)}</option>`).join("");
+      let folderOptions = "";
+      try {
+        const folders = getStoredFolders();
+        if (Array.isArray(folders)) {
+          folderOptions = folders.map(f => `<option value="${f.id}">📁 ${escapeHtml(f.name)}</option>`).join("");
+        }
+      } catch (err) {
+        console.warn("Could not load folder options:", err);
+      }
 
       const historyEl = document.getElementById("chat-history");
-      historyEl.innerHTML = `
-        <div class="msg-row assistant">
-          <div class="msg-bubble welcome-card">
-            <h3 style="margin-bottom: 6px;">👋 Welcome to AI Personal Tutor</h3>
-            <p style="color: var(--text-sub); font-size: 13.5px;">
-              Choose or create a folder and upload your study PDFs, or ask any question below for general chat.
-            </p>
+      if (historyEl) {
+        historyEl.innerHTML = `
+          <div class="msg-row assistant">
+            <div class="msg-bubble welcome-card">
+              <h3 style="margin-bottom: 6px;">👋 Welcome to AI Personal Tutor</h3>
+              <p style="color: var(--text-sub); font-size: 13.5px;">
+                Choose or create a folder and upload your study PDFs, or ask any question below for general chat.
+              </p>
 
-            <div class="welcome-folder-row">
-              <label for="welcome-folder-select" style="color:var(--text-sub);">Upload into Folder:</label>
-              <select id="welcome-folder-select">
-                <option value="__new__">+ Create New Folder First</option>
-                ${folderOptions}
-              </select>
-            </div>
+              <div class="welcome-folder-row">
+                <label for="welcome-folder-select" style="color:var(--text-sub);">Upload into Folder:</label>
+                <select id="welcome-folder-select">
+                  <option value="__new__">+ Create New Folder First</option>
+                  ${folderOptions}
+                </select>
+              </div>
 
-            <!-- Inside-Chat Upload Dropzone -->
-            <div class="upload-dropzone" onclick="triggerWelcomeUpload()">
-              <div style="font-size: 32px; margin-bottom: 6px;">📕</div>
-              <div style="font-weight: 600; font-size: 14.5px; color: var(--accent);">Click to Upload PDF Notes (Max 5)</div>
-              <div style="font-size: 12px; color: var(--text-sub); margin-top: 4px;">Select up to 5 PDFs • Auto-saved inside your folder</div>
+              <!-- Inside-Chat Upload Dropzone -->
+              <div class="upload-dropzone" onclick="triggerWelcomeUpload()">
+                <div style="font-size: 32px; margin-bottom: 6px;">📕</div>
+                <div style="font-weight: 600; font-size: 14.5px; color: var(--accent);">Click to Upload PDF Notes (Max 5)</div>
+                <div style="font-size: 12px; color: var(--text-sub); margin-top: 4px;">Select up to 5 PDFs • Auto-saved inside your folder</div>
+              </div>
             </div>
           </div>
-        </div>
-      `;
+        `;
+      }
       loadSidebar();
+    }
+
+    function openHeaderUpload() {
+      const sel = document.getElementById("welcome-folder-select");
+      if (sel) {
+        triggerWelcomeUpload();
+        return;
+      }
+      const folders = getStoredFolders();
+      if (folders.length === 1) {
+        pendingUploadFolderId = folders[0].id;
+      } else if (folders.length > 1) {
+        const listText = folders.map((f, i) => `${i + 1}. ${f.name}`).join("\n");
+        const choice = prompt(`Upload into which folder? (Enter number or new folder name):\n\n${listText}`);
+        if (choice && choice.trim()) {
+          const num = parseInt(choice.trim(), 10);
+          pendingUploadFolderId = (!isNaN(num) && num >= 1 && num <= folders.length)
+            ? folders[num - 1].id
+            : getOrCreateFolderByName(choice.trim()).id;
+        }
+      }
+      document.getElementById("hidden-file-input").click();
     }
 
     function triggerWelcomeUpload() {
@@ -1231,6 +1306,24 @@
       document.getElementById("scanned-drawer").classList.toggle("open");
     }
 
+    function showScanBanner(text, isError = false, showSpinner = true) {
+      const banner = document.getElementById("scan-banner");
+      const bannerText = document.getElementById("scan-banner-text");
+      const spinner = document.getElementById("scan-spinner");
+      if (!banner || !bannerText) return;
+      banner.classList.add("active");
+      banner.classList.toggle("error", isError);
+      if (spinner) spinner.style.display = showSpinner ? "inline-block" : "none";
+      bannerText.textContent = text;
+    }
+
+    function hideScanBanner() {
+      const banner = document.getElementById("scan-banner");
+      if (banner) {
+        banner.classList.remove("active", "error");
+      }
+    }
+
     async function handleFileSelection(e) {
       const files = e.target.files;
       if (!files.length) return;
@@ -1244,10 +1337,12 @@
       const targetFolderId = pendingUploadFolderId;
       pendingUploadFolderId = null;
 
+      const fileNames = Array.from(files).map(f => f.name).join(", ");
       const data = new FormData();
       for (let i = 0; i < files.length; i++) data.append("files", files[i]);
 
-      appendMessageUI("assistant", `⏳ Processing ${files.length} document(s)... syncing to Azure.`);
+      showScanBanner(`Scanning ${files.length} file(s): ${fileNames} — syncing to Azure Cloud...`, false, true);
+      appendMessageUI("assistant", `⏳ Scanning **${fileNames}** & syncing to Azure Cloud...`);
 
       try {
         const res = await fetch("/upload", { method: "POST", body: data });
@@ -1269,18 +1364,28 @@
           }
         }
 
+        hideScanBanner();
         const firstDoc = uploadedDocs[0];
         const docStem = firstDoc.source.replace(/\.[^/.]+$/, "");
         createNewChatForDoc(docStem, firstDoc.source);
       } catch (err) {
+        showScanBanner(`Upload Error: ${err.message}`, true, false);
         appendMessageUI("assistant", "❌ Upload Error: " + err.message);
+        setTimeout(hideScanBanner, 8000);
       } finally {
         e.target.value = "";
       }
     }
 
     async function renderAssistantMarkdown(bubble, rawContent) {
-      bubble.innerHTML = marked.parse(rawContent);
+      if (typeof marked !== "undefined") {
+        bubble.innerHTML = marked.parse(rawContent);
+      } else {
+        bubble.textContent = rawContent;
+        return;
+      }
+
+      if (typeof mermaid === "undefined") return;
 
       const codeBlocks = bubble.querySelectorAll("pre code.language-mermaid");
       for (const block of codeBlocks) {
@@ -1506,7 +1611,6 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       initTheme();
-      loadSidebar();
       startNewGeneralChat();
     });
   </script>

@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 import json
 import base64
@@ -13,12 +14,15 @@ from dotenv import load_dotenv
 
 load_dotenv()
 client = OpenAI(
-    api_key=os.getenv("API_KEY"),
-    base_url=os.getenv("BASE_URL"),
-    timeout=30.0,
+    api_key=os.getenv("VISION_API_KEY", os.getenv("API_KEY")),
+    base_url=os.getenv("VISION_BASE_URL", os.getenv("BASE_URL")),
+    timeout=45.0,
     max_retries=0,
 )
-models_env = os.getenv("MODELS", "gemini-flash-lite-latest,gemini-3-flash-preview,gemini-3.1-flash-lite-preview")
+models_env = os.getenv(
+    "VISION_MODELS",
+    os.getenv("MODELS", "nvidia/nemotron-nano-12b-v2-vl"),
+)
 MODELS = [m.strip() for m in models_env.split(",") if m.strip()]
 MAX_WORKERS = 2  # limit concurrent vision requests to avoid rate-limit errors
 MIME = {
@@ -65,13 +69,14 @@ def ask_vision(image_bytes: bytes, mime: str) -> dict:
         try:
             resp = client.chat.completions.create(
                 model=model_name,
-                response_format={"type": "json_object"},
+                max_tokens=2048,
+                temperature=0.2,
                 messages=[
                     {"role": "system", "content": SCAN_PROMPT},
                     {
                         "role": "user",
                         "content": [
-                            {"type": "text", "text": "Scan this page."},
+                            {"type": "text", "text": "Scan this page and return ONLY valid JSON."},
                             {
                                 "type": "image_url",
                                 "image_url": {"url": f"data:{mime};base64,{b64}"},
@@ -80,7 +85,15 @@ def ask_vision(image_bytes: bytes, mime: str) -> dict:
                     },
                 ],
             )
-            return json.loads(resp.choices[0].message.content)
+            raw = (resp.choices[0].message.content or "").strip()
+            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.DOTALL).strip()
+            try:
+                return json.loads(raw)
+            except json.JSONDecodeError:
+                match = re.search(r"\{.*\}", raw, flags=re.DOTALL)
+                if match:
+                    return json.loads(match.group(0))
+                raise
         except Exception as e:
             print(f"Vision model {model_name} failed: {e}")
             last_err = str(e)

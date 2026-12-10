@@ -1,4 +1,5 @@
 import os
+import re
 import json
 from pathlib import Path
 
@@ -48,15 +49,49 @@ with app.app_context():
 
 ALLOWED = {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".docx", ".txt", ".md"}
 
-# OpenAI client with 3-model fallback
+# OpenAI client with model fallback (supports NVIDIA NIM / Gemini)
 client = OpenAI(
     api_key=os.getenv("API_KEY"),
     base_url=os.getenv("BASE_URL"),
-    timeout=60.0,
-    max_retries=2
+    timeout=120.0,
+    max_retries=1,
 )
-models_env = os.getenv("MODELS", "gemini-flash-lite-latest,gemini-3-flash-preview,gemini-3.1-flash-lite-preview")
+models_env = os.getenv("MODELS", "nvidia/nemotron-3-ultra-550b-a55b")
 MODELS = [m.strip() for m in models_env.split(",") if m.strip()]
+
+
+def generate_tutor_reply(messages, temperature=0.7):
+    """Run chat completion across configured MODELS with NVIDIA thinking-tag handling."""
+    last_error = None
+    enable_thinking = os.getenv("ENABLE_THINKING", "false").lower() == "true"
+
+    for model_name in MODELS:
+        try:
+            print(f"-> Attempting tutor response with: {model_name}...")
+            kwargs = {
+                "model": model_name,
+                "messages": messages,
+                "temperature": temperature,
+                "top_p": 0.95,
+                "max_tokens": 8192,
+            }
+            if "nvidia" in model_name.lower():
+                kwargs["extra_body"] = {
+                    "chat_template_kwargs": {"enable_thinking": enable_thinking}
+                }
+
+            response = client.chat.completions.create(**kwargs)
+            raw_reply = response.choices[0].message.content or ""
+            reply = re.sub(r"<think>.*?</think>", "", raw_reply, flags=re.DOTALL).strip()
+            if reply:
+                print(f"✓ Success with: {model_name}")
+                return reply, model_name, None
+            last_error = "Model returned an empty response."
+        except Exception as e:
+            print(f"✗ Model {model_name} failed: {e}. Switching to next backup...")
+            last_error = str(e)
+
+    return None, None, last_error
 
 TUTOR_SYSTEM_PROMPT = """You are an enthusiastic, adaptive, expert AI college tutor and learning companion.
 
@@ -374,25 +409,7 @@ def chat():
 
     messages.append({"role": "user", "content": message})
 
-    reply = None
-    last_error = None
-    model_used = None
-
-    for model_name in MODELS:
-        try:
-            print(f"-> Attempting tutor response with: {model_name}...")
-            response = client.chat.completions.create(
-                model=model_name,
-                messages=messages,
-                temperature=0.7,
-            )
-            reply = response.choices[0].message.content
-            model_used = model_name
-            print(f"✓ Success with: {model_name}")
-            break
-        except Exception as e:
-            print(f"✗ Model {model_name} failed: {e}. Switching to next backup...")
-            last_error = str(e)
+    reply, model_used, last_error = generate_tutor_reply(messages, temperature=0.7)
 
     if reply:
         return jsonify({"reply": reply, "model": model_used})
@@ -443,22 +460,11 @@ Tasks:
 COLLECTED QUESTION PAPERS:
 {combined_papers}"""
 
-    reply = None
-    last_error = None
-    for model_name in MODELS:
-        try:
-            response = client.chat.completions.create(
-                model=model_name,
-                messages=[
-                    {"role": "system", "content": TUTOR_SYSTEM_PROMPT},
-                    {"role": "user", "content": pyq_prompt},
-                ],
-                temperature=0.6,
-            )
-            reply = response.choices[0].message.content
-            break
-        except Exception as e:
-            last_error = str(e)
+    pyq_messages = [
+        {"role": "system", "content": TUTOR_SYSTEM_PROMPT},
+        {"role": "user", "content": pyq_prompt},
+    ]
+    reply, _, last_error = generate_tutor_reply(pyq_messages, temperature=0.6)
 
     if not reply:
         return jsonify({"error": f"AI analysis failed: {last_error}"}), 500
