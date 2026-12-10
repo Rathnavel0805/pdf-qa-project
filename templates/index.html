@@ -578,18 +578,152 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    .mobile-menu-btn,
+    .mobile-close-btn,
+    .sidebar-backdrop {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .app-layout {
+        height: 100dvh;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: -300px;
+        bottom: 0;
+        width: 280px;
+        max-width: 85vw;
+        z-index: 150;
+        transition: left 0.25s ease;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.45);
+      }
+      .sidebar.mobile-open {
+        left: 0;
+      }
+      .sidebar-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 140;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        color: var(--text-main);
+        border-radius: 6px;
+        padding: 5px 9px;
+        font-size: 16px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .mobile-close-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-sub);
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .top-header {
+        height: auto;
+        min-height: 52px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .doc-breadcrumb {
+        flex: 1;
+        min-width: 0;
+        font-size: 13px;
+      }
+      .doc-pill {
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .top-header-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+      .top-header-actions .new-chat-btn {
+        width: auto;
+        flex: 1;
+        padding: 7px 10px !important;
+        font-size: 12px !important;
+      }
+      .chat-scroll-area {
+        padding: 14px 12px 10px;
+      }
+      .msg-bubble {
+        max-width: 96%;
+        padding: 10px 14px;
+        font-size: 14px;
+      }
+      .msg-bubble table {
+        display: block;
+        overflow-x: auto;
+        max-width: 100%;
+      }
+      .welcome-folder-row {
+        flex-wrap: wrap;
+      }
+      .input-dock {
+        padding: 8px 10px 14px;
+      }
+      .mark-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0 2px 4px;
+      }
+      .mark-label,
+      .mark-pill {
+        flex-shrink: 0;
+      }
+      .input-box {
+        padding: 6px 8px 6px 14px;
+      }
+      .input-box input {
+        min-width: 0;
+        font-size: 16px;
+      }
+      .send-btn {
+        flex-shrink: 0;
+      }
+      .drawer {
+        width: 100vw;
+        right: -100vw;
+      }
+    }
+
   </style>
 </head>
 <body>
   <div class="app-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeMobileSidebar()"></div>
     
     <!-- Left Sidebar -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="app-sidebar">
 
     <!-- 1. Top Section: Scanned Documents Library -->
       <div class="sidebar-top-header">
         <h2>📕 Scanned Library</h2>
-        <button class="new-folder-btn" onclick="createNewFolder()" title="Create a new folder">+ Folder</button>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="new-folder-btn" onclick="createNewFolder()" title="Create a new folder">+ Folder</button>
+          <button class="mobile-close-btn" onclick="closeMobileSidebar()" aria-label="Close sidebar">✕</button>
+        </div>
       </div>
 
       <div class="sidebar-content" id="sidebar-tree"></div>
@@ -629,12 +763,13 @@
     <main class="main-viewport">
       <header class="top-header">
         <div class="doc-breadcrumb">
+          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Open sidebar">☰</button>
           <span>🎓 AI Personal Tutor</span>
           <span class="doc-pill" id="active-doc-badge">General Chat</span>
         </div>
 
-        <div style="display: flex; gap: 8px; align-items: center;">
-          <input type="file" id="hidden-file-input" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.docx,.txt,.md" onchange="handleFileSelection(event)" />
+        <div class="top-header-actions" style="display: flex; gap: 8px; align-items: center;">
+          <input type="file" id="hidden-file-input" multiple accept=".pdf,application/pdf,image/*,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.txt,.md,text/plain" onchange="handleFileSelection(event)" />
           <button class="new-chat-btn" onclick="openHeaderUpload()" style="padding: 6px 12px; font-size: 12px;">
             📤 Upload PDF
           </button>
@@ -916,6 +1051,7 @@
       e.stopPropagation();
       pendingUploadFolderId = folderId;
       document.getElementById("hidden-file-input").click();
+      closeMobileSidebar();
     }
 
     function deleteFolder(e, folderId) {
@@ -1091,7 +1227,22 @@
       }
     }
 
+    function toggleMobileSidebar() {
+      const sb = document.getElementById("app-sidebar");
+      const bd = document.getElementById("sidebar-backdrop");
+      if (sb) sb.classList.toggle("mobile-open");
+      if (bd) bd.classList.toggle("open");
+    }
+
+    function closeMobileSidebar() {
+      const sb = document.getElementById("app-sidebar");
+      const bd = document.getElementById("sidebar-backdrop");
+      if (sb) sb.classList.remove("mobile-open");
+      if (bd) bd.classList.remove("open");
+    }
+
     async function createNewChatForDoc(docId, sourceName) {
+      closeMobileSidebar();
       const convId = "conv_" + Date.now();
       const allConvs = getStoredConversations();
       allConvs[convId] = { id: convId, docId, docName: sourceName, title: "New Discussion", updatedAt: Date.now(), history: [] };
@@ -1115,6 +1266,7 @@
     }
 
     function switchConversation(convId) {
+      closeMobileSidebar();
       const allConvs = getStoredConversations();
       const conv = allConvs[convId];
       if (!conv) return;
@@ -1137,6 +1289,7 @@
     }
 
     function jumpToQuestion(convId, msgIndex) {
+      closeMobileSidebar();
       if (activeConvId !== convId) {
         switchConversation(convId);
       }
@@ -1170,6 +1323,7 @@
 
     // New Conversation Welcome Screen: Displays folder selector + Upload box inside chat
     function startNewGeneralChat() {
+      closeMobileSidebar();
       activeConvId = null;
       currentSource = "";
       generalHistory = [];
@@ -1201,9 +1355,10 @@
               <div class="welcome-folder-row">
                 <label for="welcome-folder-select" style="color:var(--text-sub);">Upload into Folder:</label>
                 <select id="welcome-folder-select">
-                  <option value="__new__">+ Create New Folder First</option>
                   ${folderOptions}
+                  <option value="__auto__">📁 General Notes (Auto-Folder)</option>
                 </select>
+                <button type="button" class="new-folder-btn" onclick="createWelcomeFolderInline()">+ Folder</button>
               </div>
 
               <!-- Inside-Chat Upload Dropzone -->
@@ -1219,6 +1374,24 @@
       loadSidebar();
     }
 
+    function createWelcomeFolderInline() {
+      const name = prompt("Enter a folder name (e.g. Maths, OS):");
+      if (!name || !name.trim()) return;
+      const folder = getOrCreateFolderByName(name.trim());
+      const sel = document.getElementById("welcome-folder-select");
+      if (sel) {
+        const existing = Array.from(sel.options).find(o => o.value === folder.id);
+        if (!existing) {
+          const opt = document.createElement("option");
+          opt.value = folder.id;
+          opt.textContent = "📁 " + folder.name;
+          sel.insertBefore(opt, sel.firstChild);
+        }
+        sel.value = folder.id;
+      }
+      loadSidebar();
+    }
+
     function openHeaderUpload() {
       const sel = document.getElementById("welcome-folder-select");
       if (sel) {
@@ -1226,31 +1399,17 @@
         return;
       }
       const folders = getStoredFolders();
-      if (folders.length === 1) {
+      if (folders.length) {
         pendingUploadFolderId = folders[0].id;
-      } else if (folders.length > 1) {
-        const listText = folders.map((f, i) => `${i + 1}. ${f.name}`).join("\n");
-        const choice = prompt(`Upload into which folder? (Enter number or new folder name):\n\n${listText}`);
-        if (choice && choice.trim()) {
-          const num = parseInt(choice.trim(), 10);
-          pendingUploadFolderId = (!isNaN(num) && num >= 1 && num <= folders.length)
-            ? folders[num - 1].id
-            : getOrCreateFolderByName(choice.trim()).id;
-        }
+      } else {
+        pendingUploadFolderId = "__auto__";
       }
       document.getElementById("hidden-file-input").click();
     }
 
     function triggerWelcomeUpload() {
       const sel = document.getElementById("welcome-folder-select");
-      let folderId = sel ? sel.value : "__new__";
-      if (folderId === "__new__") {
-        const name = prompt("Enter a folder name for this PDF (e.g. Maths, OS):");
-        if (!name || !name.trim()) return;
-        folderId = getOrCreateFolderByName(name.trim()).id;
-        loadSidebar();
-      }
-      pendingUploadFolderId = folderId;
+      pendingUploadFolderId = sel ? sel.value : "__auto__";
       document.getElementById("hidden-file-input").click();
     }
 
@@ -1334,7 +1493,7 @@
         return;
       }
 
-      const targetFolderId = pendingUploadFolderId;
+      let targetFolderId = pendingUploadFolderId;
       pendingUploadFolderId = null;
 
       const fileNames = Array.from(files).map(f => f.name).join(", ");
@@ -1346,11 +1505,18 @@
 
       try {
         const res = await fetch("/upload", { method: "POST", body: data });
+        if (res.status === 401) {
+          window.location.href = "/login";
+          return;
+        }
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || "Upload failed.");
 
-        // Save uploaded PDF(s) into the chosen folder
+        // Save uploaded PDF(s) into the chosen folder (or auto-create "General Notes")
         const uploadedDocs = json.all || [json.active || json];
+        if (targetFolderId === "__auto__") {
+          targetFolderId = getOrCreateFolderByName("General Notes").id;
+        }
         if (targetFolderId) {
           const folders = getStoredFolders();
           const folder = folders.find(f => f.id === targetFolderId);
@@ -1555,6 +1721,10 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ url, subject, years })
         });
+        if (res.status === 401) {
+          window.location.href = "/login";
+          return;
+        }
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Failed to collect papers.");
 
