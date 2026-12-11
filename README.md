@@ -2,6 +2,9 @@
 
 An AI-powered study companion and document Q&A web application built with **Flask**, **NVIDIA NIM / OpenAI-compatible LLMs**, **Hybrid OCR + Vision AI**, and **Microsoft Azure Blob Storage**. Students can organize notes into subject folders, scan PDFs/images/DOCX/text files directly in memory, ask questions tailored to university exam mark weightages (`1`, `3`, `6`, `10`, `12`, `16` marks), and collect/analyze previous year university question papers (PYQs).
 
+## Live Demo
+
+- **Web App:** https://ai-pdf-tutor-student-c8exh2aafwbffeau.indiasouthcentral-01.azurewebsites.net/login
 ---
 
 ## Key Features
