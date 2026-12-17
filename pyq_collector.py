@@ -111,32 +111,54 @@ def find_pyq_links(base_url: str, subject: str, years_back: int = 5, max_pdfs: i
     return candidates[:max_pdfs]
 
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+def _download_and_scan_one(idx: int, item: dict) -> dict | None:
+    """Download a single PDF and extract its text."""
+    try:
+        pdf_resp = requests.get(item["url"], headers=HEADERS, timeout=20)
+        pdf_resp.raise_for_status()
+
+        content_type = pdf_resp.headers.get("Content-Type", "").lower()
+        if "pdf" not in content_type and not pdf_resp.content.startswith(b"%PDF"):
+            return None
+
+        filename = f"PYQ_{idx}_{item['year']}.pdf"
+        pages = scan_file_bytes(pdf_resp.content, filename)
+        full_text = "\n".join(p.get("text", "") for p in pages if p.get("text"))
+
+        return {
+            "title": item["title"],
+            "year": item["year"],
+            "url": item["url"],
+            "pages": len(pages),
+            "text": full_text[:12000],  # cap per paper so AI prompt stays within token limits
+        }
+    except Exception as e:
+        print(f"Skipping {item['url']}: {e}")
+        return None
+
+
 def collect_and_scan_pyqs(base_url: str, subject: str, years_back: int = 5) -> list[dict]:
-    """Download each matched PDF into memory and extract text using scanner.py."""
+    """Download each matched PDF into memory in parallel and extract text using scanner.py."""
     links = find_pyq_links(base_url, subject, years_back=years_back)
+    if not links:
+        return []
+
     collected = []
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        futures = {
+            executor.submit(_download_and_scan_one, idx, item): idx
+            for idx, item in enumerate(links, start=1)
+        }
+        results_by_idx = {}
+        for future in as_completed(futures):
+            idx = futures[future]
+            res = future.result()
+            if res is not None:
+                results_by_idx[idx] = res
 
-    for idx, item in enumerate(links, start=1):
-        try:
-            pdf_resp = requests.get(item["url"], headers=HEADERS, timeout=20)
-            pdf_resp.raise_for_status()
-
-            content_type = pdf_resp.headers.get("Content-Type", "").lower()
-            if "pdf" not in content_type and not pdf_resp.content.startswith(b"%PDF"):
-                continue
-
-            filename = f"PYQ_{idx}_{item['year']}.pdf"
-            pages = scan_file_bytes(pdf_resp.content, filename)
-            full_text = "\n".join(p.get("text", "") for p in pages if p.get("text"))
-
-            collected.append({
-                "title": item["title"],
-                "year": item["year"],
-                "url": item["url"],
-                "pages": len(pages),
-                "text": full_text[:12000],  # cap per paper so AI prompt stays within token limits
-            })
-        except Exception as e:
-            print(f"Skipping {item['url']}: {e}")
+    for idx in sorted(results_by_idx):
+        collected.append(results_by_idx[idx])
 
     return collected

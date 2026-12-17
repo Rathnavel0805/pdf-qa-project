@@ -1,6 +1,8 @@
 import os
 import re
 import json
+import threading
+import uuid
 from pathlib import Path
 
 from flask import Flask, request, jsonify, render_template, redirect, url_for
@@ -478,31 +480,42 @@ def chat():
     else:
         return jsonify({"error": f"All models failed. Last error: {last_error}"}), 500
 
-@app.route("/collect-pyq", methods=["POST"])
-@login_required
-def collect_pyq():
-    data = request.get_json() or {}
-    portal_url = data.get("url", "").strip()
-    subject = data.get("subject", "").strip()
-    years_back = int(data.get("years", 5))
+PYQ_JOBS = {}
+PYQ_JOBS_LOCK = threading.Lock()
 
-    if not portal_url or not subject:
-        return jsonify({"error": "Please provide both the university link and subject name."}), 400
-    if not is_valid_http_url(portal_url):
-        return jsonify({"error": "Invalid URL. Must start with http:// or https://"}), 400
 
+def _set_pyq_job(job_id: str, **updates):
+    with PYQ_JOBS_LOCK:
+        job = PYQ_JOBS.get(job_id, {})
+        job.update(updates)
+        PYQ_JOBS[job_id] = job
+
+
+def _run_pyq_job(job_id: str, portal_url: str, subject: str, years_back: int):
     try:
+        _set_pyq_job(job_id, status="running", message=f"Downloading and scanning **{subject}** question papers...")
         papers = collect_and_scan_pyqs(portal_url, subject, years_back=years_back)
     except Exception as e:
-        return jsonify({"error": f"Could not access URL: {e}"}), 500
+        _set_pyq_job(job_id, status="error", error=f"Could not access URL: {e}", status_code=500)
+        return
 
     if not papers:
-        return jsonify({
-            "error": (
+        _set_pyq_job(
+            job_id,
+            status="error",
+            error=(
                 f"No downloadable PDF question papers matching '{subject}' were found on that link. "
                 "If the university site uses JavaScript search, login, or CAPTCHA, download the PDFs and upload them manually."
-            )
-        }), 404
+            ),
+            status_code=404,
+        )
+        return
+
+    _set_pyq_job(
+        job_id,
+        status="running",
+        message=f"Found {len(papers)} paper(s). Analyzing repeated topics and generating lesson...",
+    )
 
     combined_papers = "\n\n".join(
         f"=== Paper: {p['title']} (Year: {p['year']}) ===\n{p['text']}"
@@ -529,12 +542,64 @@ COLLECTED QUESTION PAPERS:
     reply, _, last_error = generate_tutor_reply(pyq_messages, temperature=0.6)
 
     if not reply:
-        return jsonify({"error": f"AI analysis failed: {last_error}"}), 500
+        _set_pyq_job(job_id, status="error", error=f"AI analysis failed: {last_error}", status_code=500)
+        return
 
-    return jsonify({
-        "papers": [{"title": p["title"], "year": p["year"], "url": p["url"], "pages": p["pages"]} for p in papers],
-        "lesson": reply
-    })
+    _set_pyq_job(
+        job_id,
+        status="done",
+        papers=[{"title": p["title"], "year": p["year"], "url": p["url"], "pages": p["pages"]} for p in papers],
+        lesson=reply,
+    )
+
+
+@app.route("/collect-pyq", methods=["POST"])
+@login_required
+def collect_pyq():
+    data = request.get_json() or {}
+    portal_url = data.get("url", "").strip()
+    subject = data.get("subject", "").strip()
+    years_back = int(data.get("years", 5))
+
+    if not portal_url or not subject:
+        return jsonify({"error": "Please provide both the university link and subject name."}), 400
+    if not is_valid_http_url(portal_url):
+        return jsonify({"error": "Invalid URL. Must start with http:// or https://"}), 400
+
+    job_id = str(uuid.uuid4())
+    _set_pyq_job(job_id, status="running", message=f"Searching **{subject}** question papers...")
+    thread = threading.Thread(
+        target=_run_pyq_job,
+        args=(job_id, portal_url, subject, years_back),
+        daemon=True,
+    )
+    thread.start()
+
+    return jsonify({"job_id": job_id, "status": "running"}), 202
+
+
+@app.route("/pyq-status/<job_id>", methods=["GET"])
+@login_required
+def pyq_status(job_id):
+    with PYQ_JOBS_LOCK:
+        job = PYQ_JOBS.get(job_id)
+
+    if not job:
+        return jsonify({"status": "error", "error": "PYQ job not found or expired."}), 404
+
+    if job["status"] == "done":
+        with PYQ_JOBS_LOCK:
+            PYQ_JOBS.pop(job_id, None)
+        return jsonify({"status": "done", "papers": job["papers"], "lesson": job["lesson"]})
+
+    if job["status"] == "error":
+        status_code = job.get("status_code", 500)
+        error_msg = job.get("error", "Failed to collect papers.")
+        with PYQ_JOBS_LOCK:
+            PYQ_JOBS.pop(job_id, None)
+        return jsonify({"status": "error", "error": error_msg}), status_code
+
+    return jsonify({"status": "running", "message": job.get("message", "Processing...")})
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", 5000)))

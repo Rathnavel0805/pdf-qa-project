@@ -1730,8 +1730,42 @@
           window.location.href = "/login";
           return;
         }
-        const data = await res.json();
+        const rawText = await res.text();
+        let data;
+        try {
+          data = rawText ? JSON.parse(rawText) : {};
+        } catch (e) {
+          throw new Error(`Server returned an invalid response (HTTP ${res.status}).`);
+        }
         if (!res.ok) throw new Error(data.error || "Failed to collect papers.");
+
+        if (data.job_id) {
+          while (true) {
+            await new Promise(r => setTimeout(r, 2500));
+            const statusRes = await fetch(`/pyq-status/${encodeURIComponent(data.job_id)}`);
+            if (statusRes.status === 401) {
+              window.location.href = "/login";
+              return;
+            }
+            const statusRaw = await statusRes.text();
+            let statusData;
+            try {
+              statusData = statusRaw ? JSON.parse(statusRaw) : {};
+            } catch (e) {
+              throw new Error(`Server returned an invalid status response (HTTP ${statusRes.status}).`);
+            }
+            if (!statusRes.ok || statusData.status === "error") {
+              throw new Error(statusData.error || "Failed to collect papers.");
+            }
+            if (statusData.status === "done") {
+              data = statusData;
+              break;
+            }
+            if (statusData.message) {
+              statusBubble.innerHTML = marked.parse(`🔎 ${statusData.message}`);
+            }
+          }
+        }
 
         const paperList = data.papers
           .map(p => `- **${p.title}** (${p.year}, ${p.pages} pages) — [Source](${p.url})`)
