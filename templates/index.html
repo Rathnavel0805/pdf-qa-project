@@ -947,7 +947,7 @@
         return f;
       });
       saveStoredFolders(updatedFolders);
-      loadSidebar();
+      renderSidebar();
     }
 
     function escapeHtml(text) {
@@ -1017,15 +1017,16 @@
     function createNewFolder() {
       const name = prompt("Enter new folder name:");
       if (!name || !name.trim()) return;
-      const folders = getStoredFolders();
-      folders.push({
+      const newFolder = {
         id: "folder_" + Date.now(),
         name: name.trim(),
         collapsed: false,
         docIds: []
-      });
+      };
+      const folders = getStoredFolders();
+      folders.push(newFolder);
       saveStoredFolders(folders);
-      loadSidebar();
+      renderSidebar(newFolder.id);
     }
 
     function toggleFolder(folderId) {
@@ -1034,7 +1035,7 @@
       if (folder) {
         folder.collapsed = !folder.collapsed;
         saveStoredFolders(folders);
-        loadSidebar();
+        renderSidebar();
       }
     }
 
@@ -1047,7 +1048,7 @@
         if (folder) {
           folder.collapsed = !folder.collapsed;
           saveStoredFolders(folders);
-          loadSidebar();
+          renderSidebar();
         }
       }
     }
@@ -1064,7 +1065,7 @@
       if (!confirm("Delete this folder? (Uploaded PDFs will move to Unsorted PDFs)")) return;
       const folders = getStoredFolders().filter(f => f.id !== folderId);
       saveStoredFolders(folders);
-      loadSidebar();
+      renderSidebar();
     }
 
     function toggleDocQuestions(e, docId) {
@@ -1072,7 +1073,7 @@
       const hiddenDocs = JSON.parse(localStorage.getItem("pdf_hidden_docs") || "{}");
       hiddenDocs[docId] = !hiddenDocs[docId];
       localStorage.setItem("pdf_hidden_docs", JSON.stringify(hiddenDocs));
-      loadSidebar();
+      renderSidebar();
     }
 
     function toggleAnswer(e, qaKey) {
@@ -1156,16 +1157,24 @@
       return group;
     }
 
-    async function loadSidebar() {
+    let sidebarFetchSeq = 0;
+
+    function syncWelcomeFolderDropdown(preferredFolderId = null) {
+      const sel = document.getElementById("welcome-folder-select");
+      if (!sel) return;
+      const previousValue = preferredFolderId || sel.value;
+      const folders = getStoredFolders();
+      sel.innerHTML =
+        folders.map(f => `<option value="${f.id}">📁 ${escapeHtml(f.name)}</option>`).join("") +
+        `<option value="__auto__">📁 General Notes (Auto-Folder)</option>`;
+      if (previousValue && Array.from(sel.options).some(o => o.value === previousValue)) {
+        sel.value = previousValue;
+      }
+    }
+
+    function renderSidebar(preferredFolderId = null) {
       const treeEl = document.getElementById("sidebar-tree");
-      try {
-        const res = await fetch("/documents");
-        if (res.ok && res.headers.get("content-type")?.includes("application/json")) {
-          documentsList = await res.json();
-        } else {
-          documentsList = [];
-        }
-      } catch (e) { documentsList = []; }
+      if (!treeEl) return;
 
       const allConvs = getStoredConversations();
       const folders = getStoredFolders();
@@ -1229,6 +1238,29 @@
 
       if (!folders.length && !allDocs.length) {
         treeEl.innerHTML = '<span style="font-size:12px;color:var(--text-sub);padding:8px;">Click "+ Folder" above to organize PDFs, or upload below.</span>';
+      }
+
+      syncWelcomeFolderDropdown(preferredFolderId);
+    }
+
+    async function loadSidebar(fetchRemote = true) {
+      renderSidebar();
+      if (!fetchRemote) return;
+
+      const seq = ++sidebarFetchSeq;
+      try {
+        const res = await fetch("/documents");
+        if (res.status === 401) {
+          window.location.href = "/login";
+          return;
+        }
+        if (seq !== sidebarFetchSeq) return;
+        if (res.ok && res.headers.get("content-type")?.includes("application/json")) {
+          documentsList = await res.json();
+          renderSidebar();
+        }
+      } catch (e) {
+        console.warn("Could not refresh document list:", e);
       }
     }
 
@@ -1549,11 +1581,21 @@
     }
 
     async function renderAssistantMarkdown(bubble, rawContent) {
-      if (typeof marked !== "undefined") {
-        bubble.innerHTML = marked.parse(rawContent);
-      } else {
-        bubble.textContent = rawContent;
+      try {
+        if (typeof marked !== "undefined") {
+          bubble.innerHTML = marked.parse(rawContent || "");
+        } else {
+          bubble.textContent = rawContent || "";
+          return;
+        }
+      } catch (parseErr) {
+        console.warn("Markdown parse fallback:", parseErr);
+        bubble.textContent = rawContent || "";
         return;
+      }
+
+      if (!bubble.innerHTML.trim() && rawContent) {
+        bubble.textContent = rawContent;
       }
 
       if (typeof mermaid === "undefined") return;
@@ -1610,8 +1652,11 @@
       if (!text || !text.trim()) return;
 
       const displayQuestion = selectedMark ? `[${selectedMark} Mark] ${text}` : text;
+      const sentConvId = activeConvId;
+      const sentSource = currentSource;
+
       const allConvs = getStoredConversations();
-      let activeConv = activeConvId ? allConvs[activeConvId] : null;
+      let activeConv = sentConvId ? allConvs[sentConvId] : null;
       const userIdx = activeConv ? activeConv.history.length : null;
 
       appendMessageUI("user", displayQuestion, userIdx !== null ? `${activeConv.id}_${userIdx}` : null);
@@ -1623,7 +1668,7 @@
         activeConv.updatedAt = Date.now();
         activeConv.history.push({ role: "user", content: displayQuestion });
         saveStoredConversations(allConvs);
-        loadSidebar();
+        renderSidebar();
       } else {
         generalHistory.push({ role: "user", content: displayQuestion });
       }
@@ -1643,7 +1688,7 @@
             message: text,
             marks: selectedMark,
             history: activeConv ? activeConv.history.slice(-8) : generalHistory.slice(-8),
-            source: currentSource
+            source: sentSource
           })
         });
 
@@ -1662,23 +1707,54 @@
         }
 
         const data = await res.json();
+        const replyText = data.reply || "No answer returned by model.";
 
-        await renderAssistantMarkdown(botBubble, data.reply);
+        // Persist immediately so sidebar/reload always stays in sync
+        if (sentConvId) {
+          const freshConvs = getStoredConversations();
+          const targetConv = freshConvs[sentConvId];
+          if (targetConv) {
+            targetConv.history.push({ role: "assistant", content: replyText });
+            targetConv.updatedAt = Date.now();
+            saveStoredConversations(freshConvs);
+          }
+          renderSidebar();
 
-        if (activeConv) {
-          activeConv.history.push({ role: "assistant", content: data.reply });
-          activeConv.updatedAt = Date.now();
-          saveStoredConversations(allConvs);
-          loadSidebar();
+          if (activeConvId === sentConvId) {
+            if (botBubble && botBubble.isConnected) {
+              await renderAssistantMarkdown(botBubble, replyText);
+            } else if (targetConv) {
+              renderConversationUI(targetConv);
+            }
+          }
         } else {
-          generalHistory.push({ role: "assistant", content: data.reply });
+          generalHistory.push({ role: "assistant", content: replyText });
+          if (activeConvId === null) {
+            if (botBubble && botBubble.isConnected) {
+              await renderAssistantMarkdown(botBubble, replyText);
+            } else {
+              appendMessageUI("assistant", replyText);
+            }
+          }
         }
       } catch (err) {
-        botBubble.textContent = "Error: " + err.message;
+        if (botBubble && botBubble.isConnected) {
+          botBubble.textContent = "❌ Error: " + err.message;
+        }
+        // Avoid leaving an unanswered ghost question in sidebar history if request failed
+        if (sentConvId) {
+          const freshConvs = getStoredConversations();
+          const targetConv = freshConvs[sentConvId];
+          if (targetConv && targetConv.history.length && targetConv.history[targetConv.history.length - 1].role === "user") {
+            targetConv.history.pop();
+            saveStoredConversations(freshConvs);
+            renderSidebar();
+          }
+        }
       } finally {
         btn.disabled = false;
         const scrollArea = document.getElementById("chat-scroll");
-        scrollArea.scrollTop = scrollArea.scrollHeight;
+        if (scrollArea) scrollArea.scrollTop = scrollArea.scrollHeight;
       }
     }
 

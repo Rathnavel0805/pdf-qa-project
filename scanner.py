@@ -12,17 +12,17 @@ from docx import Document
 from openai import OpenAI
 from dotenv import load_dotenv
 
+GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+DEFAULT_GEMINI_VISION_MODELS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-4-hydrogen"
+
 load_dotenv()
 client = OpenAI(
-    api_key=os.getenv("VISION_API_KEY", os.getenv("API_KEY")),
-    base_url=os.getenv("VISION_BASE_URL", os.getenv("BASE_URL")),
+    api_key=os.getenv("VISION_API_KEY") or os.getenv("API_KEY"),
+    base_url=os.getenv("VISION_BASE_URL") or os.getenv("BASE_URL") or GEMINI_OPENAI_BASE_URL,
     timeout=45.0,
     max_retries=0,
 )
-models_env = os.getenv(
-    "VISION_MODELS",
-    os.getenv("MODELS", "nvidia/nemotron-nano-12b-v2-vl"),
-)
+models_env = os.getenv("VISION_MODELS") or os.getenv("MODELS") or DEFAULT_GEMINI_VISION_MODELS
 MODELS = [m.strip() for m in models_env.split(",") if m.strip()]
 MAX_WORKERS = 2  # limit concurrent vision requests to avoid rate-limit errors
 MIME = {
@@ -59,7 +59,7 @@ Rules:
 - Use empty lists when a section does not apply."""
 
 
-# ---------- OpenAI vision call (with 3-model fallback) ----------
+# ---------- Gemini Vision call (with model fallback) ----------
 def ask_vision(image_bytes: bytes, mime: str) -> dict:
     b64 = base64.b64encode(image_bytes).decode()
     last_err = ""

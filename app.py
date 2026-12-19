@@ -105,40 +105,35 @@ with app.app_context():
 
 ALLOWED = {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".docx", ".txt", ".md"}
 
-# OpenAI client with model fallback (supports NVIDIA NIM / Gemini)
+GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+DEFAULT_GEMINI_MODELS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-4-hydrogen"
+
+# Gemini client (OpenAI-compatible endpoint) with model fallback
 client = OpenAI(
     api_key=os.getenv("API_KEY"),
-    base_url=os.getenv("BASE_URL"),
-    timeout=120.0,
+    base_url=os.getenv("BASE_URL") or GEMINI_OPENAI_BASE_URL,
+    timeout=60.0,
     max_retries=1,
 )
-models_env = os.getenv("MODELS", "nvidia/nemotron-3-ultra-550b-a55b")
+models_env = os.getenv("MODELS") or DEFAULT_GEMINI_MODELS
 MODELS = [m.strip() for m in models_env.split(",") if m.strip()]
 
 
 def generate_tutor_reply(messages, temperature=0.7):
-    """Run chat completion across configured MODELS with NVIDIA thinking-tag handling."""
+    """Run chat completion across configured Gemini MODELS."""
     last_error = None
-    enable_thinking = os.getenv("ENABLE_THINKING", "false").lower() == "true"
 
     for model_name in MODELS:
         try:
             print(f"-> Attempting tutor response with: {model_name}...")
-            kwargs = {
-                "model": model_name,
-                "messages": messages,
-                "temperature": temperature,
-                "top_p": 0.95,
-                "max_tokens": 8192,
-            }
-            if "nvidia" in model_name.lower():
-                kwargs["extra_body"] = {
-                    "chat_template_kwargs": {"enable_thinking": enable_thinking}
-                }
-
-            response = client.chat.completions.create(**kwargs)
-            raw_reply = response.choices[0].message.content or ""
-            reply = re.sub(r"<think>.*?</think>", "", raw_reply, flags=re.DOTALL).strip()
+            response = client.chat.completions.create(
+                model=model_name,
+                messages=messages,
+                temperature=temperature,
+                top_p=0.95,
+                max_tokens=8192,
+            )
+            reply = (response.choices[0].message.content or "").strip()
             if reply:
                 print(f"✓ Success with: {model_name}")
                 return reply, model_name, None

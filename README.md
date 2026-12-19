@@ -1,6 +1,6 @@
 # AI Personal Tutor & Cloud PDF Study Workspace
 
-An AI-powered study companion and document Q&A web application built with **Flask**, **NVIDIA NIM / OpenAI-compatible LLMs**, **Hybrid OCR + Vision AI**, and **Microsoft Azure Blob Storage**. Students can organize notes into subject folders, scan PDFs/images/DOCX/text files directly in memory, ask questions tailored to university exam mark weightages (`1`, `3`, `6`, `10`, `12`, `16` marks), and collect/analyze previous year university question papers (PYQs).
+An AI-powered study companion and document Q&A web application built with **Flask**, **Google Gemini API (Chat & Vision)**, **Hybrid OCR + Vision AI**, and **Microsoft Azure Blob Storage**. Students can organize notes into subject folders, scan PDFs/images/DOCX/text files directly in memory, ask questions tailored to university exam mark weightages (`1`, `3`, `6`, `10`, `12`, `16` marks), and collect/analyze previous year university question papers (PYQs).
 
 ## Live Demo
 
@@ -17,7 +17,7 @@ An AI-powered study companion and document Q&A web application built with **Flas
 
 2. **Hybrid In-Memory Document Scanner (`scanner.py`)**
    - Processes uploads in RAM (`.pdf`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.docx`, `.txt`, `.md`; up to 5 files / 50 MB max request) with zero temporary local disk storage.
-   - **Smart Page Routing (PDFs):** Pages with `> 150` characters of extractable text are parsed locally via **PyMuPDF (`fitz`)**; scanned/handwritten/image-heavy pages (`<= 150` chars) are rendered at `150 DPI` and analyzed concurrently (`MAX_WORKERS = 2`) by Vision AI (`VISION_MODELS`, default `nvidia/nemotron-nano-12b-v2-vl`) to extract text, definitions, formulas, and structured flowchart/diagram steps.
+   - **Smart Page Routing (PDFs):** Pages with `> 150` characters of extractable text are parsed locally via **PyMuPDF (`fitz`)**; scanned/handwritten/image-heavy pages (`<= 150` chars) are rendered at `150 DPI` and analyzed concurrently (`MAX_WORKERS = 2`) by Gemini Vision (`VISION_MODELS`, default `gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-4-hydrogen`) to extract text, definitions, formulas, and structured flowchart/diagram steps.
    - **DOCX Support:** Extracts paragraph text via `python-docx` and inspects embedded `word/media/*` images using Vision AI.
 
 3. **Cloud-Only Storage & Caching (`azure_storage.py`)**
@@ -28,7 +28,7 @@ An AI-powered study companion and document Q&A web application built with **Flas
 4. **Mark-Specifying Exam Tutor (`app.py` + `templates/index.html`)**
    - **Answer Mark Selector:** Students can select `Normal`, `1 Mark`, `3 Mark`, `6 Mark`, `10 Mark`, `12 Mark`, or `16 Mark` before asking a topic/question.
    - Backend `MARK_RUBRICS` enforce structured university exam depth (short definitions for 1–3 marks, structured medium answers for 6 marks, full exam essays with **Mermaid diagrams**, **Markdown comparison tables**, worked examples/code, and conclusions for 10–16 marks).
-   - **AI Fallback Chain:** `generate_tutor_reply()` iterates through comma-separated `MODELS` (default `nvidia/nemotron-3-ultra-550b-a55b`), strips `<think>...</think>` blocks for NVIDIA models, and renders Markdown (`marked.js`) + diagrams (`mermaid.js`).
+   - **AI Fallback Chain:** `generate_tutor_reply()` iterates through comma-separated Gemini `MODELS` (default `gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-4-hydrogen`) and renders Markdown (`marked.js`) + diagrams (`mermaid.js`).
 
 5. **University Previous Year Question Paper (PYQ) Tutor (`pyq_collector.py`)**
    - Given a university portal URL, subject name/code, and lookback window (`3` or `5` years), fetches the page (and up to 5 subject-matching subpages) using `requests` and `BeautifulSoup4`.
@@ -65,7 +65,7 @@ flowchart LR
 | Database / ORM | Flask-SQLAlchemy (SQLite / PostgreSQL) | User accounts and document metadata |
 | Document Parsing | PyMuPDF (`pymupdf`), `python-docx` | In-memory PDF text/image rendering and DOCX extraction |
 | Web Scraping | `requests`, `beautifulsoup4` | Collecting subject-matching PYQ PDFs from university links |
-| AI / LLM Client | `openai` SDK (NVIDIA NIM / OpenAI-compatible) | Tutor responses (`MODELS`) and OCR/diagram Vision (`VISION_MODELS`) |
+| AI / LLM Client | `openai` SDK (Google Gemini OpenAI-compatible API) | Tutor responses (`MODELS`) and OCR/diagram Vision (`VISION_MODELS`) |
 | Cloud Storage | `azure-storage-blob` | User-scoped storage and caching for PDFs and scanned JSON |
 | Frontend | HTML5, CSS3, Vanilla JS, Marked.js, Mermaid.js | Responsive chat UI, dark/light themes, Markdown tables, flowcharts |
 
@@ -154,16 +154,15 @@ Create a `.env` file in the project root (never commit `.env` to Git):
 SECRET_KEY=replace-with-a-long-random-secret
 DATABASE_URL=sqlite:///tutor.db
 
-# Tutor Chat LLM (NVIDIA NIM / OpenAI-compatible)
-API_KEY=your-chat-api-key
-BASE_URL=https://integrate.api.nvidia.com/v1
-MODELS=nvidia/nemotron-3-ultra-550b-a55b
-ENABLE_THINKING=false
+# Tutor Chat LLM (Google Gemini via OpenAI-compatible endpoint)
+API_KEY=your-gemini-api-key
+BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+MODELS=gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-4-hydrogen
 
 # Vision AI Scanner (defaults to API_KEY / BASE_URL if omitted)
-VISION_API_KEY=your-vision-api-key
-VISION_BASE_URL=https://integrate.api.nvidia.com/v1
-VISION_MODELS=nvidia/nemotron-nano-12b-v2-vl
+VISION_API_KEY=your-gemini-api-key
+VISION_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+VISION_MODELS=gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-4-hydrogen
 
 # Azure Blob Storage
 AZURE_STORAGE_CONNECTION_STRING=your-azure-storage-connection-string
