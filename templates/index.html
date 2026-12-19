@@ -887,6 +887,7 @@
 
     let pendingUploadFolderId = null;
     const openAnswersState = {}; // tracks which Q&A answers are expanded
+    const pendingChats = {}; // tracks conversations currently awaiting /chat reply
 
     function getStoredFolders() {
       try {
@@ -1355,7 +1356,49 @@
         `;
       } else {
         conv.history.forEach((m, idx) => appendMessageUI(m.role, m.content, `${conv.id}_${idx}`));
+        const lastMsg = conv.history[conv.history.length - 1];
+        if (lastMsg && lastMsg.role === "user") {
+          if (pendingChats[conv.id]) {
+            appendMessageUI("assistant", "⏳ Thinking...");
+          } else {
+            const row = document.createElement("div");
+            row.className = "msg-row assistant";
+            const bubble = document.createElement("div");
+            bubble.className = "msg-bubble";
+            bubble.innerHTML = `
+              <div style="color:var(--text-sub); margin-bottom:8px;">⚠️ This question has no saved answer (the request was interrupted before finishing).</div>
+              <button type="button" class="chip" onclick="retryLastQuestion('${conv.id}')">🔄 Retry Answer</button>
+            `;
+            row.appendChild(bubble);
+            historyEl.appendChild(row);
+          }
+        }
       }
+      const scrollArea = document.getElementById("chat-scroll");
+      if (scrollArea) scrollArea.scrollTop = scrollArea.scrollHeight;
+    }
+
+    function retryLastQuestion(convId) {
+      const allConvs = getStoredConversations();
+      const conv = allConvs[convId];
+      if (!conv || !conv.history || !conv.history.length) return;
+      const lastMsg = conv.history[conv.history.length - 1];
+      if (!lastMsg || lastMsg.role !== "user") return;
+
+      const rawDisplay = lastMsg.content || "";
+      const markMatch = rawDisplay.match(/^\[(\d+)\s+Mark\]\s*(.*)$/i);
+      const cleanQuestion = markMatch ? markMatch[2] : rawDisplay;
+      if (markMatch) {
+        selectedMark = markMatch[1];
+        document.querySelectorAll(".mark-pill").forEach(b => {
+          b.classList.toggle("active", b.textContent.trim().startsWith(selectedMark + " "));
+        });
+      }
+
+      conv.history.pop();
+      saveStoredConversations(allConvs);
+      renderConversationUI(conv);
+      sendChatMessage(cleanQuestion);
     }
 
     // New Conversation Welcome Screen: Displays folder selector + Upload box inside chat
@@ -1678,16 +1721,18 @@
       input.value = "";
       btn.disabled = true;
 
-      const botBubble = appendMessageUI("assistant", "Thinking...", userIdx !== null ? `${activeConv.id}_${userIdx + 1}` : null);
+      const botBubble = appendMessageUI("assistant", "⏳ Thinking...", userIdx !== null ? `${activeConv.id}_${userIdx + 1}` : null);
+      if (sentConvId) pendingChats[sentConvId] = true;
 
       try {
+        const cleanHistory = (activeConv ? activeConv.history : generalHistory).filter(m => !m.isError).slice(-8);
         const res = await fetch("/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             message: text,
             marks: selectedMark,
-            history: activeConv ? activeConv.history.slice(-8) : generalHistory.slice(-8),
+            history: cleanHistory,
             source: sentSource
           })
         });
@@ -1708,8 +1753,9 @@
 
         const data = await res.json();
         const replyText = data.reply || "No answer returned by model.";
+        if (sentConvId) delete pendingChats[sentConvId];
 
-        // Persist immediately so sidebar/reload always stays in sync
+        // Persist immediately so sidebar/reload/view-switch always stays in sync
         if (sentConvId) {
           const freshConvs = getStoredConversations();
           const targetConv = freshConvs[sentConvId];
@@ -1738,20 +1784,26 @@
           }
         }
       } catch (err) {
+        if (sentConvId) delete pendingChats[sentConvId];
+        const errText = "❌ Error: " + err.message;
         if (botBubble && botBubble.isConnected) {
-          botBubble.textContent = "❌ Error: " + err.message;
+          botBubble.textContent = errText;
         }
-        // Avoid leaving an unanswered ghost question in sidebar history if request failed
         if (sentConvId) {
           const freshConvs = getStoredConversations();
           const targetConv = freshConvs[sentConvId];
-          if (targetConv && targetConv.history.length && targetConv.history[targetConv.history.length - 1].role === "user") {
-            targetConv.history.pop();
+          if (targetConv) {
+            targetConv.history.push({ role: "assistant", content: errText, isError: true });
+            targetConv.updatedAt = Date.now();
             saveStoredConversations(freshConvs);
             renderSidebar();
+            if (activeConvId === sentConvId && (!botBubble || !botBubble.isConnected)) {
+              renderConversationUI(targetConv);
+            }
           }
         }
       } finally {
+        if (sentConvId) delete pendingChats[sentConvId];
         btn.disabled = false;
         const scrollArea = document.getElementById("chat-scroll");
         if (scrollArea) scrollArea.scrollTop = scrollArea.scrollHeight;
