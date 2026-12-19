@@ -72,6 +72,7 @@
       justify-content: space-between;
     }
     .sidebar-top-header h2 { font-size: 14px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 6px; }
+    .sidebar-top-action { padding: 10px 10px 0; }
 
     /* Document Folders Tree (Top Section) */
     .sidebar-content { flex: 1; overflow-y: auto; padding: 14px 10px; display: flex; flex-direction: column; gap: 14px; }
@@ -731,12 +732,14 @@
         </div>
       </div>
 
+      <div class="sidebar-top-action">
+        <button class="new-chat-btn" onclick="startNewGeneralChat()">+ New Conversation</button>
+      </div>
+
       <div class="sidebar-content" id="sidebar-tree"></div>
 
-      <!-- 2. Bottom Section: + New Conversation above Settings -->
+      <!-- 2. Bottom Section: Settings -->
       <div class="sidebar-bottom">
-        <button class="new-chat-btn" onclick="startNewGeneralChat()">+ New Conversation</button>
-
         <button class="settings-trigger" onclick="toggleSettingsMenu()">
           <div class="user-info">
             <span class="avatar">{{ user.username[0]|upper }}</span>
@@ -1061,12 +1064,44 @@
       closeMobileSidebar();
     }
 
-    function deleteFolder(e, folderId) {
+    async function deleteFolder(e, folderId) {
       e.stopPropagation();
-      if (!confirm("Delete this folder? (Uploaded PDFs will move to Unsorted PDFs)")) return;
-      const folders = getStoredFolders().filter(f => f.id !== folderId);
-      saveStoredFolders(folders);
-      renderSidebar();
+      const folders = getStoredFolders();
+      const folder = folders.find(f => f.id === folderId);
+      if (!folder) return;
+
+      const pyqs = getStoredPyqs();
+      const knownIds = new Set([...documentsList.map(d => d.id), ...Object.keys(pyqs)]);
+      const folderDocIds = folder.docIds || [];
+      const existingCount = folderDocIds.filter(id => knownIds.has(id)).length;
+
+      const promptMsg = existingCount > 0
+        ? `Delete folder "${folder.name}" AND permanently delete all ${existingCount} PDF(s)/item(s) inside it from Azure Cloud and all their chats?`
+        : `Delete empty folder "${folder.name}"?`;
+      if (!confirm(promptMsg)) return;
+
+      const prevActiveDocId = (() => {
+        const convs = getStoredConversations();
+        return activeConvId && convs[activeConvId] ? convs[activeConvId].docId : null;
+      })();
+
+      try {
+        for (const docId of folderDocIds) {
+          const redirected = await removeDocumentFromCloudAndLocal(docId);
+          if (redirected) return;
+        }
+
+        saveStoredFolders(getStoredFolders().filter(f => f.id !== folderId));
+
+        const updatedConvs = getStoredConversations();
+        if ((prevActiveDocId && folderDocIds.includes(prevActiveDocId)) || (activeConvId && !updatedConvs[activeConvId])) {
+          startNewGeneralChat();
+        } else {
+          renderSidebar();
+        }
+      } catch (err) {
+        alert("Error deleting folder: " + err.message);
+      }
     }
 
     function toggleDocQuestions(e, docId) {
@@ -1493,25 +1528,44 @@
       document.getElementById("hidden-file-input").click();
     }
 
+    async function removeDocumentFromCloudAndLocal(docId) {
+      if (!docId.startsWith("pyq_")) {
+        const res = await fetch(`/document/${encodeURIComponent(docId)}`, { method: "DELETE" });
+        if (res.status === 401) {
+          window.location.href = "/login";
+          return true;
+        }
+        // Ignore 404 (already deleted from DB) so stale sidebar/folder items still clean up
+        if (!res.ok && res.status !== 404) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || `Delete failed (${res.status}).`);
+        }
+        documentsList = documentsList.filter(d => d.id !== docId);
+      } else {
+        const pyqs = getStoredPyqs();
+        delete pyqs[docId];
+        saveStoredPyqs(pyqs);
+      }
+
+      const hiddenDocs = JSON.parse(localStorage.getItem("pdf_hidden_docs") || "{}");
+      if (docId in hiddenDocs) {
+        delete hiddenDocs[docId];
+        localStorage.setItem("pdf_hidden_docs", JSON.stringify(hiddenDocs));
+      }
+
+      const allConvs = getStoredConversations();
+      Object.keys(allConvs).forEach(id => {
+        if (allConvs[id].docId === docId) delete allConvs[id];
+      });
+      saveStoredConversations(allConvs);
+      return false;
+    }
+
     async function deleteDocument(docId, sourceName) {
       if (!confirm(`Permanently delete "${sourceName}" and all its chats?`)) return;
       try {
-        if (!docId.startsWith("pyq_")) {
-          const res = await fetch(`/document/${encodeURIComponent(docId)}`, { method: "DELETE" });
-          if (res.status === 401) {
-            window.location.href = "/login";
-            return;
-          }
-          // Ignore 404 (already deleted from DB) so stale sidebar/folder items still clean up
-          if (!res.ok && res.status !== 404) {
-            const errData = await res.json().catch(() => ({}));
-            throw new Error(errData.error || `Delete failed (${res.status}).`);
-          }
-        } else {
-          const pyqs = getStoredPyqs();
-          delete pyqs[docId];
-          saveStoredPyqs(pyqs);
-        }
+        const redirected = await removeDocumentFromCloudAndLocal(docId);
+        if (redirected) return;
 
         const folders = getStoredFolders().map(f => {
           f.docIds = (f.docIds || []).filter(id => id !== docId);
@@ -1520,13 +1574,8 @@
         saveStoredFolders(folders);
 
         const allConvs = getStoredConversations();
-        Object.keys(allConvs).forEach(id => {
-          if (allConvs[id].docId === docId) delete allConvs[id];
-        });
-        saveStoredConversations(allConvs);
-
         if (currentSource === sourceName || (activeConvId && !allConvs[activeConvId])) startNewGeneralChat();
-        else loadSidebar();
+        else renderSidebar();
       } catch (err) { alert("Error deleting: " + err.message); }
     }
 

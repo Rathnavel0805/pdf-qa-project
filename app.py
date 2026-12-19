@@ -18,7 +18,7 @@ from azure_storage import upload_bytes_to_azure, get_blob_text, blob_exists, del
 from pyq_collector import is_valid_http_url, collect_and_scan_pyqs
 
 # --- Configuration & Setup ---
-load_dotenv()
+load_dotenv(override=True)
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "college-project-secret-key-2026")

@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 DEFAULT_GEMINI_VISION_MODELS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-4-hydrogen"
 
-load_dotenv()
+load_dotenv(override=True)
 client = OpenAI(
     api_key=os.getenv("VISION_API_KEY") or os.getenv("API_KEY"),
     base_url=os.getenv("VISION_BASE_URL") or os.getenv("BASE_URL") or GEMINI_OPENAI_BASE_URL,
